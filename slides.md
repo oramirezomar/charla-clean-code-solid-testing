@@ -31,9 +31,9 @@ Buenas a todos, gracias por venir. Hoy vamos a hablar de tres cosas que suelen i
 
 Esta charla está basada en el libro de Miguel Ángel Gómez, de <span style="color:#ef4444">Software Crafters</span><span style="color:#16a34a"> (sóftuer créfters)</span>. Es un material muy práctico y la mayoría de los ejemplos que van a ver salen de ahí.
 
-Son unos 80 minutos. Lo tengo dividido en ocho bloques y voy a dejar un hueco para preguntas al final de cada bloque, así que si algo no queda claro, lo recogemos sobre la marcha.
+La charla está dividida en ocho bloques.
 
-Una idea con la que quiero que se queden desde ya: esto no va de escribir código bonito. Va de escribir código que otra persona —o tú mismo dentro de tres semanas— pueda entender y cambiar sin miedo.
+Una idea para llevarse desde ya: esto no va de escribir código bonito. Va de escribir código que otra persona —o tú mismo dentro de tres semanas— pueda entender y cambiar sin miedo.
 -->
 
 ---
@@ -68,9 +68,7 @@ class: text-center
 <!--
 ⏱️ 0:45–1:15 (30s)
 
-Este es el mapa del recorrido. Arrancamos con deuda técnica y diseño simple, que es el "por qué" de todo lo demás. Luego el bloque grande de <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>. Después pasamos de <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span> a <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>: primero los malos olores del código y luego los cinco principios. Cerramos con <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span> y una kata de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> en vivo, el <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>.
-
-No hace falta que memoricen los tiempos, pero sí quiero que vean que los dos bloques que más pesan son <span style="color:#ef4444">Clean Code</span> y <span style="color:#ef4444">SOLID</span>. Ahí es donde está la chicha.
+Este es el mapa del recorrido. Arrancamos con deuda técnica y diseño simple, que es el "por qué" de todo lo demás. Luego el bloque grande de <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>. Después pasamos de <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span> a <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>: primero los malos olores del código y luego los cinco principios. Cerramos con <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span> y una <span style="color:#ef4444">kata</span><span style="color:#16a34a"> (káta)</span> de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> en vivo, el <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>.
 
 Vamos con el primero.
 -->
@@ -85,7 +83,7 @@ layout: section
 <!--
 ⏱️ 1:15–1:30 (15s)
 
-Bloque uno: deuda técnica y las reglas del diseño simple. Ocho minutos.
+Bloque uno: deuda técnica y las reglas del diseño simple.
 
 Antes de hablar de cómo escribir buen código, tenemos que entender qué pasa cuando no lo hacemos. Y eso tiene nombre: deuda técnica.
 -->
@@ -107,7 +105,7 @@ Antes de hablar de cómo escribir buen código, tenemos que entender qué pasa c
 <v-click>
 
 La deuda técnica es una **metáfora**: la falta de calidad en el código genera una
-deuda que se paga con **sobrecostes futuros**, directamente relacionados con la
+deuda que se paga con **sobrecostos futuros**, directamente relacionados con la
 tolerancia al cambio del sistema.
 
 </v-click>
@@ -120,7 +118,7 @@ Introducida por **Ward Cunningham** en OOPSLA 1992.
 
 <v-click>
 
-El coste total de un producto software = coste de **desarrollo** + coste de
+El costo total de un producto software = costo de **desarrollo** + costo de
 **mantenimiento** (este último, mucho mayor).
 
 Según Kent Beck: mantenimiento = entender + cambiar + testear + desplegar.
@@ -132,13 +130,13 @@ Según Kent Beck: mantenimiento = entender + cambiar + testear + desplegar.
 
 Vamos a definir deuda técnica, que es el concepto que sostiene toda la charla.
 
-[clic] Empiezo con una frase que les va a resultar familiar: "Un <span style="color:#ef4444">Lannister</span><span style="color:#16a34a"> (lánister)</span> siempre paga sus deudas". La traigo a propósito, porque con la deuda técnica pasa exactamente eso: siempre se paga. La pregunta no es si la pagas, es cuándo y con cuántos intereses.
+[clic] Se empieza con una frase que va a resultar familiar: "Un <span style="color:#ef4444">Lannister</span><span style="color:#16a34a"> (lánister)</span> siempre paga sus deudas". Se trae a propósito, porque con la deuda técnica pasa exactamente eso: siempre se paga. La pregunta no es si la pagas, es cuándo y con cuántos intereses.
 
-[clic] Deuda técnica es una metáfora. La falta de calidad en el código genera una deuda, y esa deuda se paga con sobrecostes en el futuro. Y fíjense en esta parte, que es la clave: esos sobrecostes están directamente relacionados con la tolerancia al cambio del sistema. Cuanto peor es el código, más caro es cambiarlo.
+[clic] Deuda técnica es una metáfora. La falta de calidad en el código genera una deuda, y esa deuda se paga con sobrecostos en el futuro. Y fíjense en esta parte, que es la clave: esos sobrecostos están directamente relacionados con la tolerancia al cambio del sistema. Cuanto peor es el código, más caro es cambiarlo.
 
 [clic] El término no es nuevo ni es una moda. Lo introdujo <span style="color:#ef4444">Ward Cunningham</span><span style="color:#16a34a"> (uord cáningjam)</span> en el año 1992, en una conferencia que se llama <span style="color:#ef4444">OOPSLA</span><span style="color:#16a34a"> (úpsla)</span>. <span style="color:#ef4444">Cunningham</span><span style="color:#16a34a"> (cáningjam)</span>, por cierto, es uno de los padres del movimiento ágil.
 
-[clic] Y aquí está el dato que convence a cualquiera, incluso a quien solo mira el presupuesto: el coste total de un <span style="color:#ef4444">software</span><span style="color:#16a34a"> (sóftuer)</span> es el coste de desarrollarlo más el coste de mantenerlo. Y el de mantenimiento es muchísimo mayor. <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span> lo desglosa muy bien: mantener significa entender el código, cambiarlo, testearlo y desplegarlo. De esas cuatro, la que más tiempo se come es entender. Por eso invertir en código limpio no es un lujo, es ahorro puro.
+[clic] Y aquí está el dato que convence a cualquiera, incluso a quien solo mira el presupuesto: el costo total de un <span style="color:#ef4444">software</span><span style="color:#16a34a"> (sóftuer)</span> es el costo de desarrollarlo más el costo de mantenerlo. Y el de mantenimiento es muchísimo mayor. <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span> lo desglosa muy bien: mantener significa entender el código, cambiarlo, testearlo y desplegarlo. De esas cuatro, la que más tiempo se come es entender. Por eso invertir en código limpio no es un lujo, es ahorro puro.
 -->
 
 ---
@@ -184,11 +182,11 @@ y se da cuenta de que había un diseño mejor.
 <!--
 ⏱️ 3:00–4:45 (105s) · 4 clics, uno por cuadrante
 
-<span style="color:#ef4444">Martin Fowler</span><span style="color:#16a34a"> (mártin fáuler)</span> clasifica la deuda técnica en una matriz de cuatro tipos, cruzando dos ejes: si fue prudente o imprudente, y si fue deliberada o inadvertida. Vamos cuadrante a cuadrante.
+<span style="color:#ef4444">Martin Fowler</span><span style="color:#16a34a"> (mártin fáuler)</span> clasifica la deuda técnica en una matriz de cuatro tipos, cruzando dos ejes: si fue prudente o imprudente, y si fue deliberada o inadvertida. Los vemos uno por uno.
 
 [clic] Imprudente y deliberada. El equipo sabe que lo está haciendo mal y aun así tira para adelante. "No hay tiempo para <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span>", "ya lo arreglamos luego". Proyecto de mala calidad y, sobre todo, poco tolerante al cambio.
 
-[clic] Imprudente e inadvertida. Para mí la más peligrosa de todas. Es la deuda que genera alguien por desconocimiento, sin darse cuenta. El perfil júnior sin acompañamiento, o lo que es peor, el falso sénior que cree que lo hace bien. Es peligrosa porque nadie la ve venir.
+[clic] Imprudente e inadvertida. Se considera la más peligrosa de todas. Es la deuda que genera alguien por desconocimiento, sin darse cuenta. El perfil júnior sin acompañamiento, o lo que es peor, el falso sénior que cree que lo hace bien. Es peligrosa porque nadie la ve venir.
 
 [clic] Prudente y deliberada. Aquí hay una decisión consciente y con criterio. El propio <span style="color:#ef4444">Cunningham</span><span style="color:#16a34a"> (cáningjam)</span> lo decía: un poco de deuda puede acelerar el desarrollo, siempre que la pagues cuanto antes. Es como pedir un préstamo sabiendo que lo vas a devolver.
 
@@ -220,7 +218,7 @@ para cumplir estas 4 reglas.
 </v-click>
 
 <!--
-⏱️ 4:45–6:30 (105s) · 5 clics (4 reglas + cierre). Reservo ~1:30 extra de este bloque para preguntas.
+⏱️ 4:45–6:30 (105s) · 5 clics (4 reglas + cierre).
 
 Si prevenir es mejor que curar, ¿cómo prevenimos la deuda? <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span> lo resumió en cuatro reglas del diseño simple, y están ordenadas por prioridad. Esto es importante: cuando dos reglas chocan, gana la que está más arriba.
 
@@ -234,7 +232,7 @@ Si prevenir es mejor que curar, ¿cómo prevenimos la deuda? <span style="color:
 
 [clic] Y el cierre, que es la bisagra de toda la charla: todo lo que viene ahora —<span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>, <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>, <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span>— no son temas sueltos. Son la caja de herramientas para cumplir estas cuatro reglas. Ténganlo en mente, porque cada técnica que veamos responde a una de ellas.
 
-Cerramos el primer bloque. ¿Alguna pregunta antes de entrar en <span style="color:#ef4444">Clean Code</span>?
+Cerramos el primer bloque.
 -->
 
 ---
@@ -246,7 +244,7 @@ layout: section
 <!--
 ⏱️ 6:30–6:45 (15s)
 
-Entramos en el bloque más largo: <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>. Unos 15 minutos.
+Entramos en el bloque más largo: <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>.
 
 Aquí bajamos de la teoría a la práctica: nombres, funciones, comentarios, duplicidad. Las decisiones que tomas cada día, línea a línea.
 -->
@@ -272,7 +270,7 @@ of Agile Software Craftsmanship* (2008).
 <v-click>
 
 Solemos escribir código pensando solo en que **funcione**, no en que sea
-entendible. El coste de entender código ajeno (o propio, de hace 3 semanas)
+entendible. El costo de entender código ajeno (o propio, de hace 3 semanas)
 es real y hay que reducirlo.
 
 </v-click>
@@ -282,11 +280,11 @@ es real y hay que reducirlo.
 
 Antes de dar reglas, pongámonos de acuerdo en qué es código limpio.
 
-[clic] La definición que más me gusta es la de Carlos Blé: código limpio es el que se ha escrito con la intención de que otra persona, o tú mismo en el futuro, lo entienda. Fíjense en la palabra "intención". No sale limpio de casualidad; lo escribes pensando en quien lo va a leer.
+[clic] Una definición muy clara es la de Carlos Blé: código limpio es el que se ha escrito con la intención de que otra persona, o tú mismo en el futuro, lo entienda. Fíjense en la palabra "intención". El código limpio no aparece por accidente; se escribe pensando en quien lo va a leer.
 
 [clic] El concepto lo popularizó <span style="color:#ef4444">Robert C. Martin</span><span style="color:#16a34a"> (róbert si mártin)</span>, <span style="color:#ef4444">Uncle Bob</span><span style="color:#16a34a"> (ánkol bob)</span>, en su libro <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span> de 2008, que ya es una referencia obligada en la industria.
 
-[clic] Y aquí está el cambio de <span style="color:#ef4444">chip</span><span style="color:#16a34a"> (chip)</span> que les pido: normalmente escribimos pensando solo en que el código funcione. Compila, pasa, siguiente. Pero el verdadero coste no está en escribirlo, está en entenderlo después. Entender código ajeno, o tuyo de hace tres semanas, cuesta tiempo real y dinero real. <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span> es, en el fondo, reducir ese coste.
+[clic] Y aquí está el cambio de <span style="color:#ef4444">chip</span><span style="color:#16a34a"> (chip)</span> que se recomienda: normalmente escribimos pensando solo en que el código funcione. Compila, pasa, siguiente. Pero el verdadero costo no está en escribirlo, está en entenderlo después. Entender código ajeno, o tuyo de hace tres semanas, cuesta tiempo real y dinero real. <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span> es, en el fondo, reducir ese costo.
 -->
 
 ---
@@ -325,7 +323,7 @@ Primer tema concreto: los nombres. Es lo que más veces tocas en el día y donde
 
 Las reglas base: nombres en inglés, pronunciables, sin abreviaturas raras ni guiones bajos, en <span style="color:#ef4444">camelCase</span><span style="color:#16a34a"> (kámel keis)</span>. Y sobre todo, no ahorres caracteres. El disco es barato; tu cabeza intentando descifrar un nombre, no.
 
-Miren el ejemplo de arriba: "yyyymmdstr". ¿Qué es eso? Hay que pararse a pensarlo. En cambio "<span style="color:#ef4444">currentDate</span><span style="color:#16a34a"> (cárrent déit)</span>" se entiende al vuelo. El código se lee muchas más veces de las que se escribe, así que optimiza para la lectura.
+Miren el ejemplo de arriba: "yyyymmdstr". ¿Qué es eso? Hay que pararse a pensarlo. En cambio "<span style="color:#ef4444">currentDate</span><span style="color:#16a34a"> (cárrent déit)</span>" se entiende de inmediato. El código se lee muchas más veces de las que se escribe, así que optimiza para la lectura.
 
 [clic] Y un detalle que se cuela mucho: nada de meter información técnica en los nombres. No hace falta llamar a una clase "<span style="color:#ef4444">AbstractUser</span><span style="color:#16a34a"> (ábstract iúser)</span>". Que sea abstracta es un detalle de implementación que además puede cambiar. Llámala "<span style="color:#ef4444">User</span><span style="color:#16a34a"> (iúser)</span>" y punto. El nombre describe el concepto del dominio, no cómo está construido por dentro.
 -->
@@ -383,13 +381,13 @@ Evita `var` siempre. Usa `const` por defecto, `let` solo si vas a reasignar.
 
 Buenos nombres necesitan buenas declaraciones. Comparemos <span style="color:#ef4444">var</span><span style="color:#16a34a"> (var)</span>, <span style="color:#ef4444">let</span><span style="color:#16a34a"> (let)</span> y <span style="color:#ef4444">const</span><span style="color:#16a34a"> (cónst)</span>, que es una confusión clásica en <span style="color:#ef4444">JavaScript</span><span style="color:#16a34a"> (yávascript)</span>.
 
-[clic] Columna uno, <span style="color:#ef4444">var</span><span style="color:#16a34a"> (var)</span>. El problema de <span style="color:#ef4444">var</span> es que su alcance se filtra. Fíjense: declaro la variable dentro de un bloque, pero al salir del bloque sigue valiendo 10. Se escapó. <span style="color:#ef4444">Var</span> no respeta las llaves, y eso genera <span style="color:#ef4444">bugs</span><span style="color:#16a34a"> (bags)</span> sutiles y muy difíciles de rastrear.
+[clic] Columna uno, <span style="color:#ef4444">var</span><span style="color:#16a34a"> (var)</span>. El problema de <span style="color:#ef4444">var</span><span style="color:#16a34a"> (var)</span> es que su alcance se filtra. Fíjense: se declara la variable dentro de un bloque, pero al salir del bloque sigue valiendo 10. Se escapó. <span style="color:#ef4444">Var</span><span style="color:#16a34a"> (var)</span> no respeta las llaves, y eso genera <span style="color:#ef4444">bugs</span><span style="color:#16a34a"> (bags)</span> sutiles y muy difíciles de rastrear.
 
 [clic] Columna dos, <span style="color:#ef4444">let</span><span style="color:#16a34a"> (let)</span>. Aquí el alcance es de bloque, como esperaríamos. La variable de dentro del bloque vive solo ahí; fuera sigue valiendo 5. Comportamiento predecible, que es justo lo que queremos.
 
 [clic] Columna tres, <span style="color:#ef4444">const</span><span style="color:#16a34a"> (cónst)</span>. Además del alcance de bloque, no permite reasignar. Si intentas cambiarle el valor, salta un <span style="color:#ef4444">TypeError</span><span style="color:#16a34a"> (táip érror)</span>. Esto no hace el objeto inmutable, ojo —si es un objeto puedes mutar sus propiedades—, pero sí te protege de reasignar la referencia por error.
 
-[clic] La regla práctica, y con esto se quedan: olviden <span style="color:#ef4444">var</span><span style="color:#16a34a"> (var)</span>, no hay motivo para usarla hoy. Usen <span style="color:#ef4444">const</span><span style="color:#16a34a"> (cónst)</span> por defecto, para todo. Y solo cambien a <span style="color:#ef4444">let</span><span style="color:#16a34a"> (let)</span> cuando de verdad vayan a reasignar. Esto además comunica intención: quien lee un <span style="color:#ef4444">const</span> sabe que ese valor no va a cambiar.
+[clic] La regla práctica, y con esto se quedan: olviden <span style="color:#ef4444">var</span><span style="color:#16a34a"> (var)</span>, no hay motivo para usarla hoy. Usen <span style="color:#ef4444">const</span><span style="color:#16a34a"> (cónst)</span> por defecto, para todo. Y solo cambien a <span style="color:#ef4444">let</span><span style="color:#16a34a"> (let)</span> cuando de verdad vayan a reasignar. Esto además comunica intención: quien lee un <span style="color:#ef4444">const</span><span style="color:#16a34a"> (cónst)</span> sabe que ese valor no va a cambiar.
 -->
 
 ---
@@ -539,13 +537,13 @@ librería de terceros, workaround temporal), no el qué ni el cómo.
 <!--
 ⏱️ 14:45–16:00 (75s) · 3 clics
 
-Tema que suele generar debate: los comentarios. Y voy a defender una postura fuerte.
+Tema que suele generar debate: los comentarios. Y aquí se defiende una postura fuerte.
 
-[clic] Empiezo con <span style="color:#ef4444">Kernighan</span><span style="color:#16a34a"> (kérnigan)</span>, uno de los creadores de C: "no comentes el código mal escrito, reescríbelo". Es tajante y tiene razón.
+[clic] Se empieza con <span style="color:#ef4444">Kernighan</span><span style="color:#16a34a"> (kérnigan)</span>, uno de los creadores de C: "no comentes el código mal escrito, reescríbelo". Es tajante y tiene razón.
 
 [clic] La idea: si necesitas un comentario para explicar qué hace un trozo de código, el problema de fondo es que no elegiste buenos nombres. El comentario es un parche sobre un nombre malo. En vez de escribir "// calcula el precio con impuestos" arriba de una función, llámala calcularPrecioConImpuestos y borra el comentario. Además, los comentarios mienten: el código cambia, el comentario se queda viejo, y acabas con una explicación que ya no es verdad.
 
-[clic] Ahora, equilibrio, porque no soy un fanático. Sí hay un comentario legítimo: el que explica el POR QUÉ, no el qué ni el cómo. Si hiciste un apaño raro para sortear un <span style="color:#ef4444">bug</span><span style="color:#16a34a"> (bag)</span> de una librería de terceros, o un <span style="color:#ef4444">workaround</span><span style="color:#16a34a"> (uórkaraund)</span> temporal, coméntalo. Ese "por qué" no se deduce leyendo el código, y ahí el comentario salva a quien venga detrás. Regla simple: comenta decisiones, no mecánica.
+[clic] Ahora, equilibrio, porque no se trata de ser fanático. Sí hay un comentario legítimo: el que explica el POR QUÉ, no el qué ni el cómo. Si hiciste un arreglo improvisado para sortear un <span style="color:#ef4444">bug</span><span style="color:#16a34a"> (bag)</span> de una librería de terceros, o un <span style="color:#ef4444">workaround</span><span style="color:#16a34a"> (uórkaraund)</span> temporal, coméntalo. Ese "por qué" no se deduce leyendo el código, y ahí el comentario salva a quien venga detrás. Regla simple: comenta decisiones, no mecánica.
 -->
 
 ---
@@ -595,9 +593,9 @@ Subimos un nivel: de funciones a clases. Y aquí aparece por primera vez una ide
 
 [clic] Arriba, una clase <span style="color:#ef4444">UserSettings</span><span style="color:#16a34a"> (iúser sétings)</span> que hace dos cosas: gestiona la configuración del usuario Y verifica sus credenciales. Dos responsabilidades metidas en la misma clase. Parece práctico, pero mezcla dos motivos de cambio distintos bajo el mismo techo.
 
-[clic] Abajo, lo separamos. <span style="color:#ef4444">UserAuth</span><span style="color:#16a34a"> (iúser oz)</span> se encarga de las credenciales. <span style="color:#ef4444">UserSettings</span><span style="color:#16a34a"> (iúser sétings)</span> se encarga de la configuración y, cuando necesita autenticar, recibe el <span style="color:#ef4444">UserAuth</span> inyectado por el constructor. Cada clase tiene ahora un único motivo para cambiar. Si cambia la lógica de autenticación, tocas <span style="color:#ef4444">UserAuth</span> y nada más.
+[clic] Abajo, lo separamos. <span style="color:#ef4444">UserAuth</span><span style="color:#16a34a"> (iúser oz)</span> se encarga de las credenciales. <span style="color:#ef4444">UserSettings</span><span style="color:#16a34a"> (iúser sétings)</span> se encarga de la configuración y, cuando necesita autenticar, recibe el <span style="color:#ef4444">UserAuth</span><span style="color:#16a34a"> (iúser oz)</span> inyectado por el constructor. Cada clase tiene ahora un único motivo para cambiar. Si cambia la lógica de autenticación, tocas <span style="color:#ef4444">UserAuth</span><span style="color:#16a34a"> (iúser oz)</span> y nada más.
 
-[clic] Esto que acabamos de hacer tiene nombre y apellido: es el principio de responsabilidad única, la S de <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>. Lo vemos a fondo en un rato, pero quería que lo vieran primero aquí, en pequeño, para que cuando llegue no suene a teoría abstracta.
+[clic] Esto que acabamos de hacer tiene nombre y apellido: es el principio de responsabilidad única, la S de <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>. Lo vemos a fondo en un rato, pero conviene verlo primero aquí, en pequeño, para que cuando llegue no suene a teoría abstracta.
 -->
 
 ---
@@ -639,17 +637,17 @@ elementos de ella? Si es lo segundo, usa composición.
 </v-click>
 
 <!--
-⏱️ 17:15–18:45 (90s) · 2 clics (herencia forzada → composición). Cierra el bloque Clean Code; deja margen para preguntas.
+⏱️ 17:15–18:45 (90s) · 2 clics (herencia forzada → composición). Cierra el bloque Clean Code.
 
 Última idea de <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>, y una de las más valiosas: prioriza la composición frente a la herencia.
 
-[clic] Arriba, herencia mal usada. Tenemos <span style="color:#ef4444">Employee</span><span style="color:#16a34a"> (emplóii)</span> y hacemos que <span style="color:#ef4444">EmployeeTaxData</span><span style="color:#16a34a"> (emplóii tax déita)</span> herede de <span style="color:#ef4444">Employee</span>. Pero piénsenlo: ¿los datos fiscales SON un empleado? No. Un empleado TIENE datos fiscales. Estamos forzando una relación de herencia donde no existe, solo para reutilizar código. Y eso acopla las dos clases para siempre.
+[clic] Arriba, herencia mal usada. Tenemos <span style="color:#ef4444">Employee</span><span style="color:#16a34a"> (emplóii)</span> y hacemos que <span style="color:#ef4444">EmployeeTaxData</span><span style="color:#16a34a"> (emplóii tax déita)</span> herede de <span style="color:#ef4444">Employee</span><span style="color:#16a34a"> (emplóii)</span>. Pero piénsenlo: ¿los datos fiscales SON un empleado? No. Un empleado TIENE datos fiscales. Estamos forzando una relación de herencia donde no existe, solo para reutilizar código. Y eso acopla las dos clases para siempre.
 
 [clic] Abajo, composición. <span style="color:#ef4444">EmployeeTaxData</span><span style="color:#16a34a"> (emplóii tax déita)</span> es su propia clase, independiente. Y <span style="color:#ef4444">Employee</span><span style="color:#16a34a"> (emplóii)</span> la contiene: tiene un método <span style="color:#ef4444">setTaxData</span><span style="color:#16a34a"> (set tax déita)</span> que le pasa esos datos. Responsabilidades separadas, clases que puedes mover y testear por su cuenta.
 
-[clic] La pregunta que les dejo para decidir en el día a día: ¿la clase hija ES un tipo de la clase padre, o solo TIENE elementos de ella? Si la respuesta es "tiene", usa composición. La herencia solo cuando de verdad hay una relación "es-un". Abusar de la herencia es una de las fuentes de código rígido más comunes.
+[clic] La pregunta clave para decidir en el día a día: ¿la clase hija ES un tipo de la clase padre, o solo TIENE elementos de ella? Si la respuesta es "tiene", usa composición. La herencia solo cuando de verdad hay una relación "es-un". Abusar de la herencia es una de las fuentes de código rígido más comunes.
 
-Con esto cerramos <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>. ¿Preguntas antes de meternos con los malos olores del código?
+Con esto cerramos <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>.
 -->
 
 ---
@@ -661,9 +659,9 @@ layout: section
 <!--
 ⏱️ 18:45–19:00 (15s)
 
-Bloque tres, cortito: de <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span> a <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>. Siete minutos.
+Bloque tres, cortito: de <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span> a <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>.
 
-Antes de ver cómo hacer las cosas bien con <span style="color:#ef4444">SOLID</span>, conviene saber reconocer cuándo están mal. Y para eso hay un acrónimo que agrupa los malos olores más típicos: <span style="color:#ef4444">STUPID</span>.
+Antes de ver cómo hacer las cosas bien con <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>, conviene saber reconocer cuándo están mal. Y para eso hay un acrónimo que agrupa los malos olores más típicos: <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span>.
 -->
 
 ---
@@ -699,7 +697,7 @@ Martin Fowler.
 
 Primero, qué es un <span style="color:#ef4444">code smell</span><span style="color:#16a34a"> (coud smel)</span>. Un "mal olor" del código no es un <span style="color:#ef4444">bug</span><span style="color:#16a34a"> (bag)</span>; el programa funciona. Es un síntoma de que algo en el diseño está pudriéndose y probablemente te dé problemas más adelante. <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span> agrupa seis de los más comunes, y da la casualidad de que cada uno se cura con un principio de <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>.
 
-[clic] S, <span style="color:#ef4444">Singleton</span><span style="color:#16a34a"> (síngolton)</span>. El patrón <span style="color:#ef4444">singleton</span>, que vamos a ver abusa del estado global.
+[clic] S, <span style="color:#ef4444">Singleton</span><span style="color:#16a34a"> (síngolton)</span>. El patrón <span style="color:#ef4444">singleton</span><span style="color:#16a34a"> (síngolton)</span>, que vamos a ver abusa del estado global.
 
 [clic] T, <span style="color:#ef4444">Tight Coupling</span><span style="color:#16a34a"> (tait cápling)</span>, alto acoplamiento. Módulos tan pegados entre sí que no puedes tocar uno sin romper el otro.
 
@@ -744,11 +742,11 @@ class Singleton {
 
 El primero de los olores: el patrón <span style="color:#ef4444">Singleton</span><span style="color:#16a34a"> (síngolton)</span>. Es ese patrón que garantiza que de una clase solo exista una instancia en toda la aplicación. En el código ven la mecánica: si ya hay instancia, la devuelve; si no, la crea y la guarda.
 
-Mucha gente lo usa pensando que es elegante. Yo les pido prudencia, porque arrastra dos problemas serios.
+Mucha gente lo usa pensando que es elegante. Se recomienda prudencia, porque arrastra dos problemas serios.
 
 [clic] Primero: expone la instancia al contexto global. Como es accesible desde cualquier parte, cualquiera puede modificarla desde cualquier sitio. Pierdes el control de quién cambia qué y cuándo. Es básicamente una variable global con disfraz de patrón de diseño.
 
-[clic] Y segundo, que para mí es el definitivo: hacer <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> unitarios con estado global compartido es un infierno. La regla de oro del <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span> es que cada <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> sea independiente del resto. Con un <span style="color:#ef4444">singleton</span><span style="color:#16a34a"> (síngolton)</span>, un <span style="color:#ef4444">test</span> deja la instancia en cierto estado y contamina al siguiente. Empiezas a ver <span style="color:#ef4444">tests</span> que pasan solos pero fallan juntos. Por eso el <span style="color:#ef4444">singleton</span> es la S de <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span>.
+[clic] Y segundo, que es el definitivo: hacer <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> unitarios con estado global compartido es un infierno. La regla de oro del <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span> es que cada <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> sea independiente del resto. Con un <span style="color:#ef4444">singleton</span><span style="color:#16a34a"> (síngolton)</span>, un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> deja la instancia en cierto estado y contamina al siguiente. Empiezas a ver <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> que pasan solos pero fallan juntos. Por eso el <span style="color:#ef4444">singleton</span><span style="color:#16a34a"> (síngolton)</span> es la S de <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span>.
 -->
 
 ---
@@ -796,11 +794,11 @@ El objetivo: bajo acoplamiento + alta cohesión, sin sacrificar una por la otra.
 
 Dos conceptos que van siempre juntos y que conviene no confundir: cohesión y acoplamiento.
 
-[clic] Cohesión es la relación entre los métodos DENTRO de un mismo módulo. Alta cohesión significa que todo lo que hay dentro trabaja hacia lo mismo: un módulo autocontenido, fácil de entender. Pero ojo con el extremo, que lo marco con el aviso: demasiada cohesión forzada puede llevarte a meter demasiadas cosas juntas y acabar con un módulo que hace de todo.
+[clic] Cohesión es la relación entre los métodos DENTRO de un mismo módulo. Alta cohesión significa que todo lo que hay dentro trabaja hacia lo mismo: un módulo autocontenido, fácil de entender. Pero ojo con el extremo, que se marca con el aviso: demasiada cohesión forzada puede llevarte a meter demasiadas cosas juntas y acabar con un módulo que hace de todo.
 
 [clic] Acoplamiento es la dependencia ENTRE módulos distintos. Bajo acoplamiento significa módulos independientes, que puedes cambiar por separado. Eso es lo que buscamos. Pero también tiene su extremo: un acoplamiento tan bajo que todo está disperso y para seguir una funcionalidad tienes que saltar entre quince archivos.
 
-[clic] Y el objetivo, que es el equilibrio: bajo acoplamiento y alta cohesión, a la vez, sin sacrificar uno por el otro. Módulos que por dentro están muy unidos en propósito, y por fuera dependen lo mínimo de los demás. Si se quedan con una sola frase de esta <span style="color:#ef4444">slide</span><span style="color:#16a34a"> (eslaid)</span>, es esta.
+[clic] Y el objetivo, que es el equilibrio: bajo acoplamiento y alta cohesión, a la vez, sin sacrificar uno por el otro. Módulos que por dentro están muy unidos en propósito, y por fuera dependen lo mínimo de los demás.
 -->
 
 ---
@@ -828,15 +826,15 @@ Dos conceptos que van siempre juntos y que conviene no confundir: cohesión y ac
 
 Cerramos los olores con dos que suelen malinterpretarse.
 
-[clic] Primero, optimización prematura. Donald Knuth lo dijo con una frase ya mítica: "la optimización prematura es la raíz de todos los males".
+[clic] Primero, optimización prematura. Donald <span style="color:#ef4444">Knuth</span><span style="color:#16a34a"> (kanúz)</span> lo dijo con una frase ya mítica: "la optimización prematura es la raíz de todos los males".
 
 [clic] Pero cuidado con entenderla mal: no significa escribir <span style="color:#ef4444">software</span><span style="color:#16a34a"> (sóftuer)</span> lento a propósito. Significa no anticiparte a requisitos que todavía no existen. Es la diferencia entre complejidad esencial, la que el problema realmente tiene, y complejidad accidental, la que añadimos nosotros "por si acaso". No construyas para el problema imaginario del futuro; construye para el real de hoy.
 
 [clic] Ahora la duplicidad, y aquí está la trampa fina. Duplicidad real: el mismo código que representa el mismo conocimiento. Eso sí hay que unificarlo, es <span style="color:#ef4444">DRY</span><span style="color:#16a34a"> (drai)</span> puro.
 
-[clic] Pero la duplicidad accidental es distinta: dos trozos de código que hoy se parecen, pero que representan cosas diferentes que podrían evolucionar por separado. Si las unificas, creas un acoplamiento falso, y el día que una tenga que cambiar y la otra no, te toca deshacer el entuerto. Regla: antes de aplicar <span style="color:#ef4444">DRY</span><span style="color:#16a34a"> (drai)</span>, pregúntate si es el mismo conocimiento o solo un parecido casual.
+[clic] Pero la duplicidad accidental es distinta: dos trozos de código que hoy se parecen, pero que representan cosas diferentes que podrían evolucionar por separado. Si las unificas, creas un acoplamiento falso, y el día que una tenga que cambiar y la otra no, tendrás que corregir ese error y separarlas de nuevo. Regla: antes de aplicar <span style="color:#ef4444">DRY</span><span style="color:#16a34a"> (drai)</span>, pregúntate si es el mismo conocimiento o solo un parecido casual.
 
-Y con esto cerramos <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span>. ¿Dudas antes de entrar en <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>, que es donde está la solución a casi todo esto?
+Y con esto cerramos <span style="color:#ef4444">STUPID</span><span style="color:#16a34a"> (stiúpid)</span>.
 -->
 
 ---
@@ -850,7 +848,7 @@ layout: section
 
 Bloque cuatro: entramos en <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span> de verdad. Este y el siguiente son los dos bloques centrales de la charla.
 
-En este veremos los dos primeros principios: <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es-ar-pi)</span>, responsabilidad única, y <span style="color:#ef4444">OCP</span><span style="color:#16a34a"> (ou-si-pi)</span>, abierto/cerrado. Unos 12 minutos.
+En este veremos los dos primeros principios: <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es-ar-pi)</span>, responsabilidad única, y <span style="color:#ef4444">OCP</span><span style="color:#16a34a"> (ou-si-pi)</span>, abierto/cerrado.
 -->
 
 ---
@@ -881,19 +879,19 @@ cumplimiento absoluto.
 <!--
 ⏱️ 24:45–26:15 (90s) · 6 clics (5 letras + aclaración)
 
-<span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span> es un acrónimo de cinco principios de diseño orientado a objetos. Un apunte histórico: las ideas son de <span style="color:#ef4444">Robert C. Martin</span><span style="color:#16a34a"> (róbert si mártin)</span>, pero fue <span style="color:#ef4444">Michael Feathers</span><span style="color:#16a34a"> (máikol fézers)</span> quien ordenó las letras para que formaran la palabra <span style="color:#ef4444">SOLID</span>.
+<span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span> es un acrónimo de cinco principios de diseño orientado a objetos. Un apunte histórico: las ideas son de <span style="color:#ef4444">Robert C. Martin</span><span style="color:#16a34a"> (róbert si mártin)</span>, pero fue <span style="color:#ef4444">Michael Feathers</span><span style="color:#16a34a"> (máikol fézers)</span> quien ordenó las letras para que formaran la palabra <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>.
 
 [clic] S, <span style="color:#ef4444">Single Responsibility</span><span style="color:#16a34a"> (síngol rispónsibíliti)</span>, responsabilidad única.
 
 [clic] O, <span style="color:#ef4444">Open/Closed</span><span style="color:#16a34a"> (óupen clóusd)</span>, abierto/cerrado.
 
-[clic] L, <span style="color:#ef4444">Liskov Substitution</span><span style="color:#16a34a"> (líscov sabstitiúshon)</span>, sustitución de Liskov.
+[clic] L, <span style="color:#ef4444">Liskov Substitution</span><span style="color:#16a34a"> (líscov sabstitiúshon)</span>, sustitución de <span style="color:#ef4444">Liskov</span><span style="color:#16a34a"> (líscov)</span>.
 
 [clic] I, <span style="color:#ef4444">Interface Segregation</span><span style="color:#16a34a"> (ínterfeis segrigueishon)</span>, segregación de interfaces.
 
 [clic] D, <span style="color:#ef4444">Dependency Inversion</span><span style="color:#16a34a"> (dipéndensi invérshon)</span>, inversión de dependencias.
 
-[clic] Y una aclaración que me importa mucho antes de seguir: son PRINCIPIOS, no reglas. Son recomendaciones que te guían hacia un buen diseño, no mandamientos que haya que cumplir al pie de la letra siempre. Habrá momentos donde saltarte uno sea la decisión correcta. Lo importante es que lo hagas sabiendo lo que haces, no por ignorarlos. <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span> es una brújula, no unas esposas.
+[clic] Y una aclaración que importa mucho antes de seguir: son PRINCIPIOS, no reglas. Son recomendaciones que te guían hacia un buen diseño, no mandamientos que haya que cumplir al pie de la letra siempre. Habrá momentos donde saltarte uno sea la decisión correcta. Lo importante es que lo hagas sabiendo lo que haces, no por ignorarlos. <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span> es una brújula, no unas esposas.
 -->
 
 ---
@@ -972,9 +970,9 @@ class NotificationService {
 
 Veamos el <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es-ar-pi)</span> en acción, con el ejemplo del libro.
 
-[clic] Arriba, una clase <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> con tres métodos: hacer algo con los impuestos, guardar cambios en la base de datos, y enviar un <span style="color:#ef4444">email</span><span style="color:#16a34a"> (ímeil)</span>. Parece inofensiva, ¿verdad? Pero piensen en quién puede pedir cambios en cada método. El de los impuestos lo cambia contabilidad. El del <span style="color:#ef4444">email</span> lo cambia <span style="color:#ef4444">marketing</span><span style="color:#16a34a"> (márketing)</span>. El de la base de datos lo cambia el <span style="color:#ef4444">DBA</span><span style="color:#16a34a"> (di-bi-éi)</span>. Tres actores distintos, tres motivos de cambio en una sola clase. Es un cóctel: un cambio de <span style="color:#ef4444">marketing</span> en el <span style="color:#ef4444">email</span> podría, sin querer, romper la lógica fiscal. Están atados sin ninguna razón.
+[clic] Arriba, una clase <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> con tres métodos: hacer algo con los impuestos, guardar cambios en la base de datos, y enviar un <span style="color:#ef4444">email</span><span style="color:#16a34a"> (ímeil)</span>. Parece inofensiva, ¿verdad? Pero piensen en quién puede pedir cambios en cada método. El de los impuestos lo cambia contabilidad. El del <span style="color:#ef4444">email</span><span style="color:#16a34a"> (ímeil)</span> lo cambia <span style="color:#ef4444">marketing</span><span style="color:#16a34a"> (márketing)</span>. El de la base de datos lo cambia el <span style="color:#ef4444">DBA</span><span style="color:#16a34a"> (di-bi-éi)</span>. Tres actores distintos, tres motivos de cambio en una sola clase. Es un cóctel: un cambio de <span style="color:#ef4444">marketing</span><span style="color:#16a34a"> (márketing)</span> en el <span style="color:#ef4444">email</span><span style="color:#16a34a"> (ímeil)</span> podría, sin querer, romper la lógica fiscal. Están atados sin ninguna razón.
 
-[clic] Abajo, el <span style="color:#ef4444">refactor</span><span style="color:#16a34a"> (rifáctor)</span>. Sacamos cada responsabilidad a su sitio: un <span style="color:#ef4444">Repository</span><span style="color:#16a34a"> (ripósitori)</span> que sabe de persistencia, un <span style="color:#ef4444">NotificationService</span><span style="color:#16a34a"> (notificéishon sérvis)</span> que sabe de notificaciones. Y el <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> ya no las crea, las recibe inyectadas por el constructor. Ahora cada clase responde a un único actor. Si <span style="color:#ef4444">marketing</span><span style="color:#16a34a"> (márketing)</span> quiere cambiar el <span style="color:#ef4444">email</span><span style="color:#16a34a"> (ímeil)</span>, se toca <span style="color:#ef4444">NotificationService</span> y la lógica fiscal ni se entera. Esto, además de cumplir <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es-ar-pi)</span>, nos deja el terreno preparado para testear cada pieza por separado.
+[clic] Abajo, el <span style="color:#ef4444">refactor</span><span style="color:#16a34a"> (rifáctor)</span>. Sacamos cada responsabilidad a su sitio: un <span style="color:#ef4444">Repository</span><span style="color:#16a34a"> (ripósitori)</span> que sabe de persistencia, un <span style="color:#ef4444">NotificationService</span><span style="color:#16a34a"> (notificéishon sérvis)</span> que sabe de notificaciones. Y el <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> ya no las crea, las recibe inyectadas por el constructor. Ahora cada clase responde a un único actor. Si <span style="color:#ef4444">marketing</span><span style="color:#16a34a"> (márketing)</span> quiere cambiar el <span style="color:#ef4444">email</span><span style="color:#16a34a"> (ímeil)</span>, se toca <span style="color:#ef4444">NotificationService</span><span style="color:#16a34a"> (notificéishon sérvis)</span> y la lógica fiscal ni se entera. Esto, además de cumplir <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es-ar-pi)</span>, nos deja el terreno preparado para testear cada pieza por separado.
 -->
 
 ---
@@ -996,7 +994,7 @@ Veamos el <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es
 <!--
 ⏱️ 29:15–30:30 (75s) · 6 clics, uno por señal
 
-Bien, la teoría del <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es-ar-pi)</span> está clara. Pero en el día a día, ¿cómo detecto que una clase lo está violando? Aquí van seis señales de alarma muy prácticas. No hace falta leerlas todas en voz alta; voy comentando según aparecen.
+Bien, la teoría del <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es-ar-pi)</span> está clara. Pero en el día a día, ¿cómo se detecta que una clase lo está violando? Aquí van seis señales de alarma muy prácticas. Las repasamos de una en una.
 
 [clic] Nombre demasiado genérico. Clases que se llaman <span style="color:#ef4444">Manager</span><span style="color:#16a34a"> (ménayer)</span>, <span style="color:#ef4444">Helper</span><span style="color:#16a34a"> (jélper)</span>, <span style="color:#ef4444">Util</span><span style="color:#16a34a"> (iútil)</span>, <span style="color:#ef4444">Processor</span><span style="color:#16a34a"> (prósesor)</span>. Un nombre vago suele esconder un <span style="color:#ef4444">God Object</span><span style="color:#16a34a"> (god óbyect)</span>, una clase que ha ido acumulando de todo.
 
@@ -1035,7 +1033,7 @@ cosas.
 
 Segundo principio: <span style="color:#ef4444">OCP</span><span style="color:#16a34a"> (ou-si-pi)</span>, el abierto/cerrado. Suena contradictorio al principio, pero es precioso cuando se entiende.
 
-[clic] La definición original es de Bertrand Meyer: toda entidad de <span style="color:#ef4444">software</span><span style="color:#16a34a"> (sóftuer)</span> debería estar abierta a extensión pero cerrada a modificación. ¿Cómo puede algo estar abierto y cerrado a la vez? Pues así: abierto a que le añadas comportamiento nuevo, cerrado a que tengas que tocar el código que ya funciona.
+[clic] La definición original es de Bertrand <span style="color:#ef4444">Meyer</span><span style="color:#16a34a"> (máier)</span>: toda entidad de <span style="color:#ef4444">software</span><span style="color:#16a34a"> (sóftuer)</span> debería estar abierta a extensión pero cerrada a modificación. ¿Cómo puede algo estar abierto y cerrado a la vez? Pues así: abierto a que le añadas comportamiento nuevo, cerrado a que tengas que tocar el código que ya funciona.
 
 [clic] Llevado a la práctica: cuando llega un requisito nuevo, la meta es CREAR componentes nuevos en vez de MODIFICAR los existentes. ¿Por qué? Porque el código que ya está en producción, que ya usan otros, si lo modificas corres el riesgo de romper a todos los que dependían de él. Cada vez que abres una clase probada y funcionando para "añadirle un <span style="color:#ef4444">if</span><span style="color:#16a34a"> (if)</span> más", estás metiendo riesgo. <span style="color:#ef4444">OCP</span><span style="color:#16a34a"> (ou-si-pi)</span> dice: no la abras, extiéndela desde fuera. Vamos a verlo con un caso muy común: una llamada a una <span style="color:#ef4444">API</span><span style="color:#16a34a"> (éi-pi-ái)</span> externa.
 -->
@@ -1072,7 +1070,7 @@ Funciona perfectamente. Pero tiene dos problemas de diseño escondidos.
 
 [clic] Primero: acopla la infraestructura con el dominio. La lógica de negocio —pedir tareas— está pegada a un detalle técnico: que usamos <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span>. Dominio e infraestructura deberían poder vivir separados.
 
-Segundo, y es la consecuencia: el día que queramos cambiar <span style="color:#ef4444">axios</span> por <span style="color:#ef4444">fetch</span><span style="color:#16a34a"> (fech)</span>, o por cualquier otra librería, tenemos que abrir y MODIFICAR esta clase. Y eso es exactamente lo que <span style="color:#ef4444">OCP</span><span style="color:#16a34a"> (ou-si-pi)</span> nos pide evitar. Cada clase que llame a <span style="color:#ef4444">axios</span> directamente tendría que tocarse. En la siguiente <span style="color:#ef4444">slide</span><span style="color:#16a34a"> (eslaid)</span> lo arreglamos con un patrón adaptador.
+Segundo, y es la consecuencia: el día que queramos cambiar <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span> por <span style="color:#ef4444">fetch</span><span style="color:#16a34a"> (fech)</span>, o por cualquier otra librería, tenemos que abrir y MODIFICAR esta clase. Y eso es exactamente lo que <span style="color:#ef4444">OCP</span><span style="color:#16a34a"> (ou-si-pi)</span> nos pide evitar. Cada clase que llame a <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span> directamente tendría que tocarse. En la siguiente <span style="color:#ef4444">slide</span><span style="color:#16a34a"> (eslaid)</span> lo arreglamos con un patrón adaptador.
 -->
 
 ---
@@ -1111,13 +1109,13 @@ Para cambiar `axios` por `fetch` ahora **solo tocamos `ClientWrapper`**.
 
 Aquí está la solución, con el patrón adaptador, que algunos llaman <span style="color:#ef4444">wrapper</span><span style="color:#16a34a"> (ráper)</span>.
 
-[clic] Creamos un <span style="color:#ef4444">ClientWrapper</span><span style="color:#16a34a"> (cláient ráper)</span>, que vive en la capa de infraestructura. Su único trabajo es hablar con <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span>. Es la única clase de todo el sistema que conoce <span style="color:#ef4444">axios</span>. Lo aislamos en un solo punto.
+[clic] Creamos un <span style="color:#ef4444">ClientWrapper</span><span style="color:#16a34a"> (cláient ráper)</span>, que vive en la capa de infraestructura. Su único trabajo es hablar con <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span>. Es la única clase de todo el sistema que conoce <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span>. Lo aislamos en un solo punto.
 
-[clic] Y el <span style="color:#ef4444">TodoService</span><span style="color:#16a34a"> (tudú sérvis)</span>, que es nuestro dominio, ya no sabe nada de <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span>. Recibe un "<span style="color:#ef4444">client</span><span style="color:#16a34a"> (cláient)</span>" por el constructor y le pide que haga la petición. Le da igual qué hay detrás: <span style="color:#ef4444">axios</span>, <span style="color:#ef4444">fetch</span><span style="color:#16a34a"> (fech)</span>, lo que sea. Solo sabe que ese <span style="color:#ef4444">client</span> tiene un método para hacer peticiones.
+[clic] Y el <span style="color:#ef4444">TodoService</span><span style="color:#16a34a"> (tudú sérvis)</span>, que es nuestro dominio, ya no sabe nada de <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span>. Recibe un "<span style="color:#ef4444">client</span><span style="color:#16a34a"> (cláient)</span>" por el constructor y le pide que haga la petición. Le da igual qué hay detrás: <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span>, <span style="color:#ef4444">fetch</span><span style="color:#16a34a"> (fech)</span>, lo que sea. Solo sabe que ese <span style="color:#ef4444">client</span><span style="color:#16a34a"> (cláient)</span> tiene un método para hacer peticiones.
 
 [clic] ¿Y qué ganamos? Que el día que cambiemos <span style="color:#ef4444">axios</span><span style="color:#16a34a"> (áxios)</span> por <span style="color:#ef4444">fetch</span><span style="color:#16a34a"> (fech)</span>, solo tocamos el <span style="color:#ef4444">ClientWrapper</span><span style="color:#16a34a"> (cláient ráper)</span>. Un único archivo. El <span style="color:#ef4444">TodoService</span><span style="color:#16a34a"> (tudú sérvis)</span>, el dominio, queda intacto, sin abrirse, sin riesgo. Eso es respetar <span style="color:#ef4444">OCP</span><span style="color:#16a34a"> (ou-si-pi)</span>: extendimos el comportamiento cambiando una pieza nueva, sin modificar la lógica de negocio que ya funcionaba. Fíjense además que esto nos acerca al <span style="color:#ef4444">DIP</span><span style="color:#16a34a"> (di-ai-pi)</span>, que veremos al final del siguiente bloque.
 
-Cerramos <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es-ar-pi)</span> y <span style="color:#ef4444">OCP</span>. ¿Preguntas antes de los tres principios que faltan?
+Cerramos <span style="color:#ef4444">SRP</span><span style="color:#16a34a"> (es-ar-pi)</span> y <span style="color:#ef4444">OCP</span><span style="color:#16a34a"> (ou-si-pi)</span>.
 -->
 
 ---
@@ -1129,7 +1127,7 @@ layout: section
 <!--
 ⏱️ 34:15–34:30 (15s)
 
-Bloque cinco, el más denso: los tres principios que quedan de <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>. Liskov, segregación de interfaces e inversión de dependencias. Unos 15 minutos, así que vamos con buen ritmo.
+Bloque cinco, el más denso: los tres principios que quedan de <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>. <span style="color:#ef4444">Liskov</span><span style="color:#16a34a"> (líscov)</span>, segregación de interfaces e inversión de dependencias.
 -->
 
 ---
@@ -1160,13 +1158,13 @@ Computacionales, ganadora del premio Turing.
 <!--
 ⏱️ 34:30–36:00 (90s) · 3 clics (definición formal → versión simple → quién fue Liskov)
 
-El tercer principio: <span style="color:#ef4444">LSP</span><span style="color:#16a34a"> (el-es-pi)</span>, sustitución de Liskov. El que más intimida por el nombre, pero la idea es muy intuitiva.
+El tercer principio: <span style="color:#ef4444">LSP</span><span style="color:#16a34a"> (el-es-pi)</span>, sustitución de <span style="color:#ef4444">Liskov</span><span style="color:#16a34a"> (líscov)</span>. El que más intimida por el nombre, pero la idea es muy intuitiva.
 
-[clic] La versión formal de <span style="color:#ef4444">Uncle Bob</span><span style="color:#16a34a"> (ánkol bob)</span>: las funciones que usan referencias a una clase base deben poder usar objetos de sus clases derivadas sin saberlo. Suena denso, lo traduzco.
+[clic] La versión formal de <span style="color:#ef4444">Uncle Bob</span><span style="color:#16a34a"> (ánkol bob)</span>: las funciones que usan referencias a una clase base deben poder usar objetos de sus clases derivadas sin saberlo. Suena denso, así que se traduce.
 
-[clic] En cristiano: si B es un subtipo de A, yo debería poder sustituir cualquier A por un B y que el programa siga comportándose correctamente, sin enterarse del cambio. Es decir, una subclase tiene que poder reemplazar a su padre sin romper nada. Si al heredar tienes que ir con cuidado de "con esta subclase no hagas tal cosa", estás violando Liskov.
+[clic] En cristiano: si B es un subtipo de A, se debería poder sustituir cualquier A por un B y que el programa siga comportándose correctamente, sin enterarse del cambio. Es decir, una subclase tiene que poder reemplazar a su padre sin romper nada. Si al heredar tienes que ir con cuidado de "con esta subclase no hagas tal cosa", estás violando <span style="color:#ef4444">Liskov</span><span style="color:#16a34a"> (líscov)</span>.
 
-[clic] Y un apunte que me gusta contar: Liskov es Barbara Liskov. Fue la primera mujer en Estados Unidos en doctorarse en Ciencias de la Computación y ganó el premio <span style="color:#ef4444">Turing</span><span style="color:#16a34a"> (tiúring)</span>, que es como el Nobel de nuestra disciplina. El principio lleva su apellido con todo merecimiento. Vamos con el ejemplo canónico, que lo entiende todo el mundo: el rectángulo y el cuadrado.
+[clic] Y un apunte curioso: <span style="color:#ef4444">Liskov</span><span style="color:#16a34a"> (líscov)</span> es Barbara <span style="color:#ef4444">Liskov</span><span style="color:#16a34a"> (líscov)</span>. Fue la primera mujer en Estados Unidos en doctorarse en Ciencias de la Computación y ganó el premio <span style="color:#ef4444">Turing</span><span style="color:#16a34a"> (tiúring)</span>, que es como el Nobel de nuestra disciplina. El principio lleva su apellido con todo merecimiento. Vamos con el ejemplo canónico, que lo entiende todo el mundo: el rectángulo y el cuadrado.
 -->
 
 ---
@@ -1202,13 +1200,13 @@ test('area del rectángulo', () => {
 <!--
 ⏱️ 36:00–37:45 (105s) · 1 clic (resalta la clase Square problemática)
 
-El ejemplo clásico. Tenemos un <span style="color:#ef4444">Rectangle</span><span style="color:#16a34a"> (réctangol)</span>, con ancho, alto, y <span style="color:#ef4444">setters</span><span style="color:#16a34a"> (sétters)</span> para cada uno. Hasta aquí, todo normal. Y matemáticamente, un cuadrado ES un rectángulo con los lados iguales, ¿no? Así que parece lógico que <span style="color:#ef4444">Square</span><span style="color:#16a34a"> (squér)</span> herede de <span style="color:#ef4444">Rectangle</span>.
+El ejemplo clásico. Tenemos un <span style="color:#ef4444">Rectangle</span><span style="color:#16a34a"> (réctangol)</span>, con ancho, alto, y <span style="color:#ef4444">setters</span><span style="color:#16a34a"> (sétters)</span> para cada uno. Hasta aquí, todo normal. Y matemáticamente, un cuadrado ES un rectángulo con los lados iguales, ¿no? Así que parece lógico que <span style="color:#ef4444">Square</span><span style="color:#16a34a"> (squér)</span> herede de <span style="color:#ef4444">Rectangle</span><span style="color:#16a34a"> (réctangol)</span>.
 
-[clic] Pero miren qué pasa con la clase <span style="color:#ef4444">Square</span><span style="color:#16a34a"> (squér)</span> resaltada. Como un cuadrado tiene que mantener los lados iguales, nos vemos obligados a sobrescribir los <span style="color:#ef4444">setters</span><span style="color:#16a34a"> (sétters)</span>: al poner el ancho, también cambiamos el alto, y viceversa. Y ahí ya la hemos liado.
+[clic] Pero miren qué pasa con la clase <span style="color:#ef4444">Square</span><span style="color:#16a34a"> (squér)</span> resaltada. Como un cuadrado tiene que mantener los lados iguales, nos vemos obligados a sobrescribir los <span style="color:#ef4444">setters</span><span style="color:#16a34a"> (sétters)</span>: al poner el ancho, también cambiamos el alto, y viceversa. Y ahí aparece el problema.
 
-¿Por qué? Fíjense en el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> de abajo. Tengo un rectángulo, le pongo alto 5 y ancho 4, y espero que el área sea 20. Lógico. Pero si ese <span style="color:#ef4444">test</span> lo ejecutara sobre un <span style="color:#ef4444">Square</span> —que se supone que puede sustituir a un <span style="color:#ef4444">Rectangle</span><span style="color:#16a34a"> (réctangol)</span>—, al poner el ancho a 4 el alto también se volvería 4, y el área daría 16, no 20. El <span style="color:#ef4444">test</span> que valía para el padre se rompe con el hijo.
+¿Por qué? Fíjense en el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> de abajo. Se tiene un rectángulo, se le pone alto 5 y ancho 4, y se espera que el área sea 20. Lógico. Pero si ese <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> lo ejecutara sobre un <span style="color:#ef4444">Square</span><span style="color:#16a34a"> (squér)</span> —que se supone que puede sustituir a un <span style="color:#ef4444">Rectangle</span><span style="color:#16a34a"> (réctangol)</span>—, al poner el ancho a 4 el alto también se volvería 4, y el área daría 16, no 20. El <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> que valía para el padre se rompe con el hijo.
 
-Esa es la violación de Liskov en estado puro: el <span style="color:#ef4444">Square</span> NO puede sustituir al <span style="color:#ef4444">Rectangle</span> sin alterar el comportamiento esperado. La herencia que parecía natural resulta ser una trampa. En matemáticas un cuadrado es un rectángulo; en diseño orientado a objetos, con <span style="color:#ef4444">setters</span> mutables, no lo es. Vamos a arreglarlo.
+Esa es la violación de <span style="color:#ef4444">Liskov</span><span style="color:#16a34a"> (líscov)</span> en estado puro: el <span style="color:#ef4444">Square</span><span style="color:#16a34a"> (squér)</span> NO puede sustituir al <span style="color:#ef4444">Rectangle</span><span style="color:#16a34a"> (réctangol)</span> sin alterar el comportamiento esperado. La herencia que parecía natural resulta ser una trampa. En matemáticas un cuadrado es un rectángulo; en diseño orientado a objetos, con <span style="color:#ef4444">setters</span><span style="color:#16a34a"> (sétters)</span> mutables, no lo es. Vamos a arreglarlo.
 -->
 
 ---
@@ -1259,7 +1257,7 @@ La solución pasa por repensar la jerarquía. En vez de que el cuadrado herede d
 
 [clic] Y <span style="color:#ef4444">Square</span><span style="color:#16a34a"> (squér)</span> también hereda, y recibe un único valor, el lado, que asigna a ancho y alto en el constructor. Cada figura se construye coherente desde el principio y ya no cambia de forma inesperada.
 
-[clic] Resultado: al no exponer <span style="color:#ef4444">setters</span><span style="color:#16a34a"> (sétters)</span> mutables en las hijas, las figuras son perfectamente intercambiables. Ya cumplimos Liskov. Y les dejo la señal de alarma más práctica para detectar una violación de <span style="color:#ef4444">LSP</span><span style="color:#16a34a"> (el-es-pi)</span> en su código: un método sobrescrito en la hija que lanza una excepción o devuelve <span style="color:#ef4444">null</span><span style="color:#16a34a"> (nal)</span> cuando el padre no lo hacía. Ese "este método aquí no aplica" es el síntoma clásico. Y justamente eso enlaza con el siguiente principio.
+[clic] Resultado: al no exponer <span style="color:#ef4444">setters</span><span style="color:#16a34a"> (sétters)</span> mutables en las hijas, las figuras son perfectamente intercambiables. Ya cumplimos <span style="color:#ef4444">Liskov</span><span style="color:#16a34a"> (líscov)</span>. Y esta es la señal de alarma más práctica para detectar una violación de <span style="color:#ef4444">LSP</span><span style="color:#16a34a"> (el-es-pi)</span> en su código: un método sobrescrito en la hija que lanza una excepción o devuelve <span style="color:#ef4444">null</span><span style="color:#16a34a"> (nal)</span> cuando el padre no lo hacía. Ese "este método aquí no aplica" es el síntoma clásico. Y justamente eso enlaza con el siguiente principio.
 -->
 
 ---
@@ -1305,9 +1303,9 @@ Cuarto principio: <span style="color:#ef4444">ISP</span><span style="color:#16a3
 
 Veamos el problema en el código. Tenemos una interfaz <span style="color:#ef4444">Car</span><span style="color:#16a34a"> (car)</span> con los métodos normales de un coche: acelerar, frenar, arrancar. Pero alguien tuvo la idea de meter ahí también <span style="color:#ef4444">autoPilot</span><span style="color:#16a34a"> (óto páilot)</span> y <span style="color:#ef4444">ludicrousSpeed</span><span style="color:#16a34a"> (lúdicras spid)</span>, que son cosas que solo tiene un <span style="color:#ef4444">Tesla</span><span style="color:#16a34a"> (tésla)</span>. La interfaz se ha inflado con métodos que no aplican a todos los coches.
 
-¿Y qué pasa cuando un <span style="color:#ef4444">Mustang</span><span style="color:#16a34a"> (mástang)</span>, que es un coche normal, implementa esta interfaz <span style="color:#ef4444">Car</span>? Que está OBLIGADO a implementar <span style="color:#ef4444">autoPilot</span> y <span style="color:#ef4444">ludicrousSpeed</span>, aunque no tenga ni piloto automático ni modo locura. ¿Y qué hace? Lanzar una excepción de "operación no soportada". Un método que existe solo para decir "yo esto no lo hago".
+¿Y qué pasa cuando un <span style="color:#ef4444">Mustang</span><span style="color:#16a34a"> (mástang)</span>, que es un coche normal, implementa esta interfaz <span style="color:#ef4444">Car</span><span style="color:#16a34a"> (car)</span>? Que está OBLIGADO a implementar <span style="color:#ef4444">autoPilot</span><span style="color:#16a34a"> (óto páilot)</span> y <span style="color:#ef4444">ludicrousSpeed</span><span style="color:#16a34a"> (lúdicras spid)</span>, aunque no tenga ni piloto automático ni modo locura. ¿Y qué hace? Lanzar una excepción de "operación no soportada". Un método que existe solo para decir "yo esto no lo hago".
 
-[clic] Y aquí la conexión elegante: forzar esos métodos viola <span style="color:#ef4444">ISP</span><span style="color:#16a34a"> (ai-es-pi)</span>, porque el <span style="color:#ef4444">Mustang</span><span style="color:#16a34a"> (mástang)</span> depende de una interfaz que no usa entera. Pero además, de rebote, viola Liskov: ese método que lanza excepción en lugar de comportarse como se espera es justo la señal de alarma del <span style="color:#ef4444">LSP</span><span style="color:#16a34a"> (el-es-pi)</span> que acabamos de ver. Un mal diseño de interfaces arrastra dos principios de golpe.
+[clic] Y aquí la conexión elegante: forzar esos métodos viola <span style="color:#ef4444">ISP</span><span style="color:#16a34a"> (ai-es-pi)</span>, porque el <span style="color:#ef4444">Mustang</span><span style="color:#16a34a"> (mástang)</span> depende de una interfaz que no usa entera. Pero además, de rebote, viola <span style="color:#ef4444">Liskov</span><span style="color:#16a34a"> (líscov)</span>: ese método que lanza excepción en lugar de comportarse como se espera es justo la señal de alarma del <span style="color:#ef4444">LSP</span><span style="color:#16a34a"> (el-es-pi)</span> que acabamos de ver. Un mal diseño de interfaces arrastra dos principios de golpe.
 -->
 
 ---
@@ -1345,9 +1343,9 @@ La solución del <span style="color:#ef4444">ISP</span><span style="color:#16a34
 
 [clic] Separamos. Por un lado la interfaz <span style="color:#ef4444">Car</span><span style="color:#16a34a"> (car)</span>, con lo que tiene cualquier coche: acelerar, frenar, arrancar. Por otro, una interfaz <span style="color:#ef4444">Tesla</span><span style="color:#16a34a"> (tésla)</span>, con lo exclusivo: piloto automático y modo locura. Dos interfaces con propósitos distintos.
 
-[clic] Y ahora cada clase implementa solo lo que le corresponde. El <span style="color:#ef4444">Mustang</span><span style="color:#16a34a"> (mástang)</span> implementa <span style="color:#ef4444">Car</span><span style="color:#16a34a"> (car)</span>, y punto: nada de métodos vacíos ni excepciones de mentira. El <span style="color:#ef4444">Model S</span><span style="color:#16a34a"> (módel es)</span> implementa las dos, <span style="color:#ef4444">Car</span> y <span style="color:#ef4444">Tesla</span><span style="color:#16a34a"> (tésla)</span>, porque de verdad tiene ambas capacidades.
+[clic] Y ahora cada clase implementa solo lo que le corresponde. El <span style="color:#ef4444">Mustang</span><span style="color:#16a34a"> (mástang)</span> implementa <span style="color:#ef4444">Car</span><span style="color:#16a34a"> (car)</span>, y punto: nada de métodos vacíos ni excepciones de mentira. El <span style="color:#ef4444">Model S</span><span style="color:#16a34a"> (módel es)</span> implementa las dos, <span style="color:#ef4444">Car</span><span style="color:#16a34a"> (car)</span> y <span style="color:#ef4444">Tesla</span><span style="color:#16a34a"> (tésla)</span>, porque de verdad tiene ambas capacidades.
 
-Una aclaración importante para que no se malinterprete: segregar la interfaz NO significa partir la implementación. Una misma clase puede implementar varias interfaces pequeñas a la vez, como el <span style="color:#ef4444">Model S</span>. A estas interfaces pequeñas y centradas en un rol se las llama "<span style="color:#ef4444">role interfaces</span><span style="color:#16a34a"> (rol ínterfeisis)</span>". La idea es que cada cliente dependa solo del contrato que realmente necesita, ni un método más.
+Una aclaración importante para que no se malinterprete: segregar la interfaz NO significa partir la implementación. Una misma clase puede implementar varias interfaces pequeñas a la vez, como el <span style="color:#ef4444">Model S</span><span style="color:#16a34a"> (módel es)</span>. A estas interfaces pequeñas y centradas en un rol se las llama "<span style="color:#ef4444">role interfaces</span><span style="color:#16a34a"> (rol ínterfeisis)</span>". La idea es que cada cliente dependa solo del contrato que realmente necesita, ni un método más.
 -->
 
 ---
@@ -1372,7 +1370,7 @@ Una aclaración importante para que no se malinterprete: segregar la interfaz NO
 <!--
 ⏱️ 42:00–43:30 (90s) · 4 clics (definición + 3 puntos)
 
-Y llegamos al quinto y último principio: <span style="color:#ef4444">DIP</span><span style="color:#16a34a"> (di-ai-pi)</span>, inversión de dependencias. Para mí el más potente de los cinco, el que de verdad cambia cómo estructuras una aplicación.
+Y llegamos al quinto y último principio: <span style="color:#ef4444">DIP</span><span style="color:#16a34a"> (di-ai-pi)</span>, inversión de dependencias. Se considera el más potente de los cinco, el que de verdad cambia cómo estructuras una aplicación.
 
 [clic] La definición de <span style="color:#ef4444">Uncle Bob</span><span style="color:#16a34a"> (ánkol bob)</span>: los módulos de alto nivel no deben depender de los de bajo nivel. Ambos deben depender de abstracciones. Vamos a desmenuzar qué es alto y bajo nivel.
 
@@ -1412,7 +1410,7 @@ class UseCase {
 
 Para llegar al <span style="color:#ef4444">DIP</span><span style="color:#16a34a"> (di-ai-pi)</span>, primero demos un paso intermedio que ya conocen de otra charla: la inyección de dependencias. Vamos de lo malo a lo mejor.
 
-[clic] Arriba, el problema. La clase <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> crea su dependencia con un "<span style="color:#ef4444">new</span><span style="color:#16a34a"> (niu)</span>" dentro del constructor. Fíjense en esa línea resaltada: "<span style="color:#ef4444">new</span> <span style="color:#ef4444">ExternalService</span><span style="color:#16a34a"> (extérnal sérvis)</span>" metido adentro. Esto es una dependencia oculta y es alto acoplamiento del malo. ¿Por qué? Porque <span style="color:#ef4444">UseCase</span> está casado con esa clase concreta. No puedes cambiarla, no puedes sustituirla por una falsa para testear. Para probar <span style="color:#ef4444">UseCase</span> te ves obligado a arrastrar el <span style="color:#ef4444">ExternalService</span> de verdad, con lo que eso implique: red, base de datos, lo que sea.
+[clic] Arriba, el problema. La clase <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> crea su dependencia con un "<span style="color:#ef4444">new</span><span style="color:#16a34a"> (niu)</span>" dentro del constructor. Fíjense en esa línea resaltada: "<span style="color:#ef4444">new</span><span style="color:#16a34a"> (niu)</span> <span style="color:#ef4444">ExternalService</span><span style="color:#16a34a"> (extérnal sérvis)</span>" metido adentro. Esto es una dependencia oculta y es alto acoplamiento del malo. ¿Por qué? Porque <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> está casado con esa clase concreta. No puedes cambiarla, no puedes sustituirla por una falsa para testear. Para probar <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> te ves obligado a arrastrar el <span style="color:#ef4444">ExternalService</span><span style="color:#16a34a"> (extérnal sérvis)</span> de verdad, con lo que eso implique: red, base de datos, lo que sea.
 
 [clic] Abajo, primer arreglo: inyección por constructor. En lugar de crear la dependencia dentro, la RECIBIMOS de fuera, como parámetro. Miren la diferencia en las líneas resaltadas: ya no hay "<span style="color:#ef4444">new</span><span style="color:#16a34a"> (niu)</span>"; el <span style="color:#ef4444">externalService</span><span style="color:#16a34a"> (extérnal sérvis)</span> entra por el constructor. Ahora la dependencia es visible y, sobre todo, intercambiable. En producción le paso el servicio real; en los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> le paso uno falso, un <span style="color:#ef4444">mock</span><span style="color:#16a34a"> (mok)</span>. Esto ya mejora muchísimo la testabilidad. Pero todavía nos falta el último paso para invertir de verdad la dependencia.
 -->
@@ -1449,15 +1447,15 @@ conoce el **contrato** `IExternalService`. Ambos dependen de la abstracción.
 <!--
 ⏱️ 45:00–46:30 (90s) · 3 clics (la interfaz → el uso de la abstracción → conclusión). Cierra el bloque SOLID.
 
-Último paso: la inversión de verdad, con una abstracción en el medio. Aquí uso <span style="color:#ef4444">TypeScript</span><span style="color:#16a34a"> (táipscript)</span> porque las interfaces se ven explícitas.
+Último paso: la inversión de verdad, con una abstracción en el medio. Aquí se usa <span style="color:#ef4444">TypeScript</span><span style="color:#16a34a"> (táipscript)</span> porque las interfaces se ven explícitas.
 
 [clic] Creamos una interfaz, <span style="color:#ef4444">IExternalService</span><span style="color:#16a34a"> (ai extérnal sérvis)</span>. Es el contrato: define QUÉ se puede hacer —un método <span style="color:#ef4444">doExternalTask</span><span style="color:#16a34a"> (du extérnal task)</span>— pero no CÓMO. Es la abstracción de la que hablaba la definición.
 
-[clic] Y ahora fíjense en el <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span>. Ya no depende de la clase concreta <span style="color:#ef4444">ExternalService</span><span style="color:#16a34a"> (extérnal sérvis)</span>; depende de la interfaz, del contrato. Y abajo, la clase <span style="color:#ef4444">ExternalService</span> real implementa ese contrato. Las dos, el <span style="color:#ef4444">UseCase</span> de alto nivel y el <span style="color:#ef4444">ExternalService</span> de bajo nivel, miran hacia la misma abstracción en el medio.
+[clic] Y ahora fíjense en el <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span>. Ya no depende de la clase concreta <span style="color:#ef4444">ExternalService</span><span style="color:#16a34a"> (extérnal sérvis)</span>; depende de la interfaz, del contrato. Y abajo, la clase <span style="color:#ef4444">ExternalService</span><span style="color:#16a34a"> (extérnal sérvis)</span> real implementa ese contrato. Las dos, el <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> de alto nivel y el <span style="color:#ef4444">ExternalService</span><span style="color:#16a34a"> (extérnal sérvis)</span> de bajo nivel, miran hacia la misma abstracción en el medio.
 
-[clic] Y esto es la inversión: el <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span>, que es alto nivel, ya no conoce al <span style="color:#ef4444">ExternalService</span><span style="color:#16a34a"> (extérnal sérvis)</span>, que es bajo nivel. Solo conoce el contrato <span style="color:#ef4444">IExternalService</span><span style="color:#16a34a"> (ai extérnal sérvis)</span>. Hemos invertido la dependencia: antes el negocio apuntaba a la infraestructura; ahora los dos apuntan a una abstracción. Mañana puedo tener diez implementaciones distintas de ese contrato y el <span style="color:#ef4444">UseCase</span> ni se entera. Esto es lo que hace que arquitecturas como la hexagonal o la limpia funcionen.
+[clic] Y esto es la inversión: el <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span>, que es alto nivel, ya no conoce al <span style="color:#ef4444">ExternalService</span><span style="color:#16a34a"> (extérnal sérvis)</span>, que es bajo nivel. Solo conoce el contrato <span style="color:#ef4444">IExternalService</span><span style="color:#16a34a"> (ai extérnal sérvis)</span>. Hemos invertido la dependencia: antes el negocio apuntaba a la infraestructura; ahora los dos apuntan a una abstracción. Mañana se pueden tener diez implementaciones distintas de ese contrato y el <span style="color:#ef4444">UseCase</span><span style="color:#16a34a"> (iús keis)</span> ni se entera. Esto es lo que hace que arquitecturas como la hexagonal o la limpia funcionen.
 
-Y con esto cerramos los cinco principios <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>. Es el bloque más denso, así que si hay dudas, es buen momento.
+Y con esto cerramos los cinco principios <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>.
 -->
 
 ---
@@ -1469,9 +1467,9 @@ layout: section
 <!--
 ⏱️ 46:30–46:45 (15s)
 
-Bloque seis: fundamentos de <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span>. Unos 10 minutos.
+Bloque seis: fundamentos de <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span>.
 
-Hemos hablado mucho de buen diseño. Pero sin <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span>, no hay forma de saber si ese diseño realmente funciona, ni de cambiarlo con tranquilidad. Los <span style="color:#ef4444">tests</span> son la red que sostiene todo lo demás.
+Hemos hablado mucho de buen diseño. Pero sin <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span>, no hay forma de saber si ese diseño realmente funciona, ni de cambiarlo con tranquilidad. Los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> son la red que sostiene todo lo demás.
 -->
 
 ---
@@ -1497,7 +1495,7 @@ o las mejores prácticas de Clean Code y SOLID.
 
 ¿Se acuerdan de la primera regla del diseño simple de <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span>, al inicio de la charla? "El código pasa correctamente los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span>." Era la de mayor prioridad. Pues este bloque va de eso.
 
-[clic] Empiezo con una frase de Dijkstra que conviene tener muy presente: el <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span> puede demostrar la PRESENCIA de errores, pero nunca su AUSENCIA. Es humildad pura. Los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> no te garantizan que el <span style="color:#ef4444">software</span><span style="color:#16a34a"> (sóftuer)</span> sea perfecto; te avisan cuando algo se rompe. Que no es poco: es justo lo que necesitamos.
+[clic] Se empieza con una frase de <span style="color:#ef4444">Dijkstra</span><span style="color:#16a34a"> (dáikstra)</span> que conviene tener muy presente: el <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span> puede demostrar la PRESENCIA de errores, pero nunca su AUSENCIA. Es humildad pura. Los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> no te garantizan que el <span style="color:#ef4444">software</span><span style="color:#16a34a"> (sóftuer)</span> sea perfecto; te avisan cuando algo se rompe. Que no es poco: es justo lo que necesitamos.
 
 [clic] Y la conexión con todo lo anterior: sin poder verificar que el sistema funciona, de nada sirve el mejor diseño del mundo, ni todo el <span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>, ni todo el <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span>. Puedes tener la arquitectura más elegante, pero si no la puedes verificar, estás construyendo sobre arena. El <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span> es lo que convierte "creo que funciona" en "sé que funciona". Y además, fíjense en el círculo que se cierra: el buen diseño que vimos hace el código testeable, y los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> te dan confianza para mejorar el diseño. Se retroalimentan.
 -->
@@ -1523,7 +1521,7 @@ o las mejores prácticas de Clean Code y SOLID.
 <v-click>
 
 **Antipatrón del cono de helado**: pirámide invertida — mucho E2E y manual,
-poco unitario. El coste de testear se dispara y localizar fallos se vuelve
+poco unitario. El costo de testear se dispara y localizar fallos se vuelve
 imposible.
 
 </v-click>
@@ -1533,13 +1531,13 @@ imposible.
 
 La pirámide de <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span>, de <span style="color:#ef4444">Mike Cohn</span><span style="color:#16a34a"> (maik cón)</span>, nos dice cómo repartir nuestros <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> según el tipo. Léanla de abajo hacia arriba.
 
-En la base, los <span style="color:#ef4444">tests</span> unitarios: deben ser muchos. Son rápidos, baratos, y están aislados: prueban una pieza pequeña sin depender de nada más. Son el grueso de tu <span style="color:#ef4444">suite</span><span style="color:#16a34a"> (suit)</span>.
+En la base, los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> unitarios: deben ser muchos. Son rápidos, baratos, y están aislados: prueban una pieza pequeña sin depender de nada más. Son el grueso de tu <span style="color:#ef4444">suite</span><span style="color:#16a34a"> (suit)</span>.
 
 En el medio, los de integración: una cantidad intermedia. Comprueban que varias piezas funcionan bien juntas. Cuestan algo más.
 
 Y arriba del todo, los <span style="color:#ef4444">end-to-end</span><span style="color:#16a34a"> (end tu end)</span>, los <span style="color:#ef4444">E2E</span><span style="color:#16a34a"> (i-tu-í)</span>: unos pocos. Simulan al usuario real atravesando toda la aplicación. Son valiosísimos pero también lentos, caros y frágiles: se rompen por cualquier cambio de la interfaz. Por eso, pocos y bien elegidos.
 
-[clic] Y aquí el antipatrón que hay que evitar como la peste: el cono de helado. Es la pirámide dada la vuelta. Muchísimo <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> <span style="color:#ef4444">E2E</span><span style="color:#16a34a"> (i-tu-í)</span> y manual, y casi nada de unitario. ¿Por qué pasa? Porque testear por la interfaz parece más "real" y requiere menos pensar el diseño. Pero el coste se dispara: <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> lentísimos, que fallan por todo, y cuando uno rompe no tienes ni idea de dónde está el problema, porque atraviesa media aplicación. Inviertan la pirámide y lo lamentarán. Apuesten por la base.
+[clic] Y aquí el antipatrón que hay que evitar como la peste: el cono de helado. Es la pirámide dada la vuelta. Muchísimo <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> <span style="color:#ef4444">E2E</span><span style="color:#16a34a"> (i-tu-í)</span> y manual, y casi nada de unitario. ¿Por qué pasa? Porque testear por la interfaz parece más "real" y requiere menos pensar el diseño. Pero el costo se dispara: <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> lentísimos, que fallan por todo, y cuando uno rompe no tienes ni idea de dónde está el problema, porque atraviesa media aplicación. Inviertan la pirámide y lo lamentarán. Apuesten por la base.
 -->
 
 ---
@@ -1569,7 +1567,7 @@ El 100% de code coverage no es el objetivo, es un efecto secundario.
 <!--
 ⏱️ 49:30–51:00 (90s) · 7 clics (6 características + cita de Kent Beck)
 
-Si los unitarios son la base, más vale que estén bien hechos. Seis características de un buen <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> unitario; voy comentando según aparecen.
+Si los unitarios son la base, más vale que estén bien hechos. Seis características de un buen <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> unitario.
 
 [clic] Rápido. Milisegundos. Si tu <span style="color:#ef4444">suite</span><span style="color:#16a34a"> (suit)</span> tarda diez minutos, dejas de ejecutarla, y un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> que no se ejecuta no sirve de nada.
 
@@ -1577,13 +1575,13 @@ Si los unitarios son la base, más vale que estén bien hechos. Seis caracterís
 
 [clic] Atómico. Prueba una sola cosa. Si falla, sabes exactamente qué se rompió, sin investigar.
 
-[clic] Fácil de mantener. Simple, sin lógica complicada dentro. Un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> con <span style="color:#ef4444">ifs</span><span style="color:#16a34a"> (ifs)</span> y bucles es un <span style="color:#ef4444">test</span> en el que no puedes confiar: ¿quién testea al <span style="color:#ef4444">test</span>?
+[clic] Fácil de mantener. Simple, sin lógica complicada dentro. Un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> con <span style="color:#ef4444">ifs</span><span style="color:#16a34a"> (ifs)</span> y bucles es un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> en el que no puedes confiar: ¿quién testea al <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>?
 
 [clic] Determinista. Misma entrada, mismo resultado, siempre. Nada de <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> que pasan unas veces sí y otras no. Esos, los "<span style="color:#ef4444">flaky</span><span style="color:#16a34a"> (fléiki)</span>", son peor que no tener <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>, porque te enseñan a ignorar los fallos.
 
 [clic] Legible. El nombre del <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> cuenta qué valida. Debería leerse casi como una frase.
 
-[clic] Y para cerrar, una de <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span> que recalibra prioridades: nos pagan por hacer <span style="color:#ef4444">software</span><span style="color:#16a34a"> (sóftuer)</span> que funcione, no por hacer <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span>. El 100% de cobertura no es la meta. Es un efecto secundario de testear lo que importa. Perseguir el número por el número te lleva a escribir <span style="color:#ef4444">tests</span> inútiles solo para pintar la métrica de verde.
+[clic] Y para cerrar, una de <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span> que recalibra prioridades: nos pagan por hacer <span style="color:#ef4444">software</span><span style="color:#16a34a"> (sóftuer)</span> que funcione, no por hacer <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span>. El 100% de cobertura no es la meta. Es un efecto secundario de testear lo que importa. Perseguir el número por el número te lleva a escribir <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> inútiles solo para pintar la métrica de verde.
 -->
 
 ---
@@ -1615,11 +1613,11 @@ mental de las 3 partes — ayuda a la legibilidad.
 
 ¿Y cómo se estructura por dentro un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>? Con un patrón que una vez lo ves, lo ves en todos lados: <span style="color:#ef4444">AAA</span><span style="color:#16a34a"> (tríple éi)</span>, <span style="color:#ef4444">Arrange</span><span style="color:#16a34a"> (aréinch)</span>, <span style="color:#ef4444">Act</span><span style="color:#16a34a"> (act)</span>, <span style="color:#ef4444">Assert</span><span style="color:#16a34a"> (asért)</span>. Tres fases.
 
-Miren el ejemplo en <span style="color:#ef4444">Jest</span><span style="color:#16a34a"> (yest)</span>. <span style="color:#ef4444">Arrange</span>, preparar: montamos el contexto, aquí definimos la entrada, el número 1. <span style="color:#ef4444">Act</span>, actuar: ejecutamos la acción que queremos probar, llamamos a la función fibonacci. Y <span style="color:#ef4444">Assert</span>, verificar: comprobamos que el resultado es el que esperábamos, con el <span style="color:#ef4444">expect</span><span style="color:#16a34a"> (expéct)</span>.
+Miren el ejemplo en <span style="color:#ef4444">Jest</span><span style="color:#16a34a"> (yest)</span>. <span style="color:#ef4444">Arrange</span><span style="color:#16a34a"> (aréinch)</span>, preparar: montamos el contexto, aquí definimos la entrada, el número 1. <span style="color:#ef4444">Act</span><span style="color:#16a34a"> (act)</span>, actuar: ejecutamos la acción que queremos probar, llamamos a la función fibonacci. Y <span style="color:#ef4444">Assert</span><span style="color:#16a34a"> (asért)</span>, verificar: comprobamos que el resultado es el que esperábamos, con el <span style="color:#ef4444">expect</span><span style="color:#16a34a"> (expéct)</span>.
 
 Preparar, actuar, verificar. Siempre en ese orden.
 
-[clic] Y el consejo práctico: aunque el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> sea de una sola línea, mantengan el orden mental de las tres partes. Esa separación visual —primero preparo, luego actúo, luego compruebo— hace que cualquiera entienda el <span style="color:#ef4444">test</span> de un vistazo. Es pequeño, pero marca la diferencia entre una <span style="color:#ef4444">suite</span><span style="color:#16a34a"> (suit)</span> legible y un amasijo. <span style="color:#ef4444">Jest</span><span style="color:#16a34a"> (yest)</span>, por cierto, es el <span style="color:#ef4444">framework</span><span style="color:#16a34a"> (fréimuork)</span> de facto para <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span> en <span style="color:#ef4444">JavaScript</span><span style="color:#16a34a"> (yávascript)</span>, y es el que usa el libro.
+[clic] Y el consejo práctico: aunque el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> sea de una sola línea, mantengan el orden mental de las tres partes. Esa separación visual —primero se prepara, luego se actúa, luego se comprueba— hace que cualquiera entienda el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> de un vistazo. Es pequeño, pero marca la diferencia entre una <span style="color:#ef4444">suite</span><span style="color:#16a34a"> (suit)</span> legible y un desorden difícil de entender. <span style="color:#ef4444">Jest</span><span style="color:#16a34a"> (yest)</span>, por cierto, es el <span style="color:#ef4444">framework</span><span style="color:#16a34a"> (fréimuork)</span> de facto para <span style="color:#ef4444">testing</span><span style="color:#16a34a"> (téstin)</span> en <span style="color:#ef4444">JavaScript</span><span style="color:#16a34a"> (yávascript)</span>, y es el que usa el libro.
 -->
 
 ---
@@ -1665,13 +1663,13 @@ describe('UseCase', () => {
 <!--
 ⏱️ 52:15–53:30 (75s) · Sin clics. Slide de referencia; no hay que leerla entera. Cierra el bloque Testing.
 
-Esta <span style="color:#ef4444">slide</span><span style="color:#16a34a"> (eslaid)</span> es más bien una chuleta para que la tengan de referencia, no hace falta leerla entera. Les señalo lo esencial de cada columna.
+Esta <span style="color:#ef4444">slide</span><span style="color:#16a34a"> (eslaid)</span> es más bien una guía rápida de consulta para que la tengan de referencia, no hace falta leerla entera. Aquí está lo esencial de cada columna.
 
-A la izquierda, las aserciones más habituales de <span style="color:#ef4444">Jest</span><span style="color:#16a34a"> (yest)</span>. La diferencia clave que siempre genera dudas: "<span style="color:#ef4444">toBe</span><span style="color:#16a34a"> (tu bi)</span>" compara igualdad primitiva, por identidad —sirve para números, <span style="color:#ef4444">strings</span><span style="color:#16a34a"> (strings)</span>, booleanos—. Mientras que "<span style="color:#ef4444">toEqual</span><span style="color:#16a34a"> (tu ícual)</span>" compara igualdad profunda, recorre el objeto propiedad por propiedad. Para comparar objetos o <span style="color:#ef4444">arrays</span><span style="color:#16a34a"> (aréis)</span>, siempre <span style="color:#ef4444">toEqual</span>; si usan <span style="color:#ef4444">toBe</span> con un objeto, les fallará aunque el contenido sea idéntico. Y luego tienen <span style="color:#ef4444">matchers</span><span style="color:#16a34a"> (máchers)</span> muy expresivos: <span style="color:#ef4444">toBeNull</span><span style="color:#16a34a"> (tu bi nal)</span>, <span style="color:#ef4444">toBeGreaterThan</span><span style="color:#16a34a"> (tu bi gréiter dan)</span>, <span style="color:#ef4444">toMatch</span><span style="color:#16a34a"> (tu mach)</span> para expresiones regulares, <span style="color:#ef4444">toContain</span><span style="color:#16a34a"> (tu contéin)</span>, <span style="color:#ef4444">toThrow</span><span style="color:#16a34a"> (tu zrou)</span> para comprobar que algo lanza un error.
+A la izquierda, las aserciones más habituales de <span style="color:#ef4444">Jest</span><span style="color:#16a34a"> (yest)</span>. La diferencia clave que siempre genera dudas: "<span style="color:#ef4444">toBe</span><span style="color:#16a34a"> (tu bi)</span>" compara igualdad primitiva, por identidad —sirve para números, <span style="color:#ef4444">strings</span><span style="color:#16a34a"> (strings)</span>, booleanos—. Mientras que "<span style="color:#ef4444">toEqual</span><span style="color:#16a34a"> (tu ícual)</span>" compara igualdad profunda, recorre el objeto propiedad por propiedad. Para comparar objetos o <span style="color:#ef4444">arrays</span><span style="color:#16a34a"> (aréis)</span>, siempre <span style="color:#ef4444">toEqual</span><span style="color:#16a34a"> (tu ícual)</span>; si usan <span style="color:#ef4444">toBe</span><span style="color:#16a34a"> (tu bi)</span> con un objeto, les fallará aunque el contenido sea idéntico. Y luego tienen <span style="color:#ef4444">matchers</span><span style="color:#16a34a"> (máchers)</span> muy expresivos: <span style="color:#ef4444">toBeNull</span><span style="color:#16a34a"> (tu bi nal)</span>, <span style="color:#ef4444">toBeGreaterThan</span><span style="color:#16a34a"> (tu bi gréiter dan)</span>, <span style="color:#ef4444">toMatch</span><span style="color:#16a34a"> (tu mach)</span> para expresiones regulares, <span style="color:#ef4444">toContain</span><span style="color:#16a34a"> (tu contéin)</span>, <span style="color:#ef4444">toThrow</span><span style="color:#16a34a"> (tu zrou)</span> para comprobar que algo lanza un error.
 
-A la derecha, cómo organizar los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span>. El "<span style="color:#ef4444">describe</span><span style="color:#16a34a"> (discráib)</span>" agrupa un conjunto de <span style="color:#ef4444">tests</span> relacionados. Y los <span style="color:#ef4444">hooks</span><span style="color:#16a34a"> (juks)</span> de ciclo de vida: "<span style="color:#ef4444">beforeEach</span><span style="color:#16a34a"> (bifór ích)</span>" se ejecuta antes de cada <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> —ideal para preparar un contexto limpio y garantizar ese aislamiento del que hablábamos—, y "<span style="color:#ef4444">afterAll</span><span style="color:#16a34a"> (áfter ol)</span>" al terminar toda la <span style="color:#ef4444">suite</span><span style="color:#16a34a"> (suit)</span>, para limpiar recursos.
+A la derecha, cómo organizar los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span>. El "<span style="color:#ef4444">describe</span><span style="color:#16a34a"> (discráib)</span>" agrupa un conjunto de <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> relacionados. Y los <span style="color:#ef4444">hooks</span><span style="color:#16a34a"> (juks)</span> de ciclo de vida: "<span style="color:#ef4444">beforeEach</span><span style="color:#16a34a"> (bifór ích)</span>" se ejecuta antes de cada <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> —ideal para preparar un contexto limpio y garantizar ese aislamiento del que hablábamos—, y "<span style="color:#ef4444">afterAll</span><span style="color:#16a34a"> (áfter ol)</span>" al terminar toda la <span style="color:#ef4444">suite</span><span style="color:#16a34a"> (suit)</span>, para limpiar recursos.
 
-Con esto cierro los fundamentos. ¿Preguntas rápidas antes de pasar a la parte más divertida: <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> en vivo?
+Con esto se cierran los fundamentos.
 -->
 
 ---
@@ -1683,9 +1681,9 @@ layout: section
 <!--
 ⏱️ 53:30–53:45 (15s)
 
-Bloque siete, el práctico: <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> con una kata en vivo, el <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>. Unos 10 minutos.
+Bloque siete, el práctico: <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> con una <span style="color:#ef4444">kata</span><span style="color:#16a34a"> (káta)</span> en vivo, el <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>.
 
-Hasta ahora escribíamos el código y luego el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>. <span style="color:#ef4444">TDD</span> le da la vuelta a todo: primero el <span style="color:#ef4444">test</span>, luego el código. Vamos a verlo y además a hacerlo paso a paso.
+Hasta ahora escribíamos el código y luego el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>. <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> le da la vuelta a todo: primero el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>, luego el código. Vamos a verlo y además a hacerlo paso a paso.
 -->
 
 ---
@@ -1716,13 +1714,13 @@ Hasta ahora escribíamos el código y luego el <span style="color:#ef4444">test<
 
 <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span>, <span style="color:#ef4444">Test-Driven Development</span><span style="color:#16a34a"> (test-dríven divélopment)</span>: desarrollo guiado por <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span>. <span style="color:#ef4444">Uncle Bob</span><span style="color:#16a34a"> (ánkol bob)</span> lo resumió en tres leyes que parecen estrictas, pero tienen todo el sentido.
 
-[clic] Primera ley: no escribirás código de producción sin antes tener un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> que falle. O sea, nunca escribes lógica "a pelo". Primero el <span style="color:#ef4444">test</span> que pide esa lógica.
+[clic] Primera ley: no escribirás código de producción sin antes tener un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> que falle. O sea, nunca escribes lógica "a pelo". Primero el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> que pide esa lógica.
 
-[clic] Segunda: no escribirás más <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> del necesario para fallar. Y ojo al matiz entre paréntesis: que no compile ya cuenta como fallar. En cuanto el <span style="color:#ef4444">test</span> falla —aunque sea porque la función ni existe—, paras de escribir <span style="color:#ef4444">test</span> y te vas a implementar.
+[clic] Segunda: no escribirás más <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> del necesario para fallar. Y ojo al matiz entre paréntesis: que no compile ya cuenta como fallar. En cuanto el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> falla —aunque sea porque la función ni existe—, paras de escribir <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> y te vas a implementar.
 
 [clic] Tercera: no escribirás más código de producción del necesario para que ese <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> pase. Ni una línea de más. Nada de "ya que estoy, dejo esto preparado para el futuro". Lo mínimo para pasar.
 
-[clic] Estas tres leyes, girando en bucle, generan un ritmo con nombre propio: <span style="color:#ef4444">Red</span><span style="color:#16a34a"> (red)</span>, <span style="color:#ef4444">Green</span><span style="color:#16a34a"> (grin)</span>, <span style="color:#ef4444">Refactor</span><span style="color:#16a34a"> (rifáctor)</span>. Rojo, verde, <span style="color:#ef4444">refactor</span>. Es el mantra de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> y lo van a oír mil veces. En la siguiente <span style="color:#ef4444">slide</span><span style="color:#16a34a"> (eslaid)</span> lo desglosamos, y luego lo hacemos de verdad con el <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>.
+[clic] Estas tres leyes, girando en bucle, generan un ritmo con nombre propio: <span style="color:#ef4444">Red</span><span style="color:#16a34a"> (red)</span>, <span style="color:#ef4444">Green</span><span style="color:#16a34a"> (grin)</span>, <span style="color:#ef4444">Refactor</span><span style="color:#16a34a"> (rifáctor)</span>. Rojo, verde, <span style="color:#ef4444">refactor</span><span style="color:#16a34a"> (rifáctor)</span>. Es el mantra de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> y lo van a oír mil veces. En la siguiente <span style="color:#ef4444">slide</span><span style="color:#16a34a"> (eslaid)</span> lo desglosamos, y luego lo hacemos de verdad con el <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>.
 -->
 
 ---
@@ -1771,13 +1769,13 @@ Development — es una herramienta de diseño, no solo de cobertura.
 
 Desglosemos el ciclo con calma, porque entenderlo bien es la mitad de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span>.
 
-[clic] Rojo. Escribes un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> para algo que todavía no existe. Lo ejecutas y falla, lógicamente, porque la implementación no está. Este fallo es bueno, es el que buscamos: confirma que el <span style="color:#ef4444">test</span> de verdad prueba algo. Un <span style="color:#ef4444">test</span> que pasa a la primera, sin código, es un <span style="color:#ef4444">test</span> sospechoso.
+[clic] Rojo. Escribes un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> para algo que todavía no existe. Lo ejecutas y falla, lógicamente, porque la implementación no está. Este fallo es bueno, es el que buscamos: confirma que el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> de verdad prueba algo. Un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> que pasa a la primera, sin código, es un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> sospechoso.
 
-[clic] Verde. Ahora sí, implementas. Pero solo lo mínimo, lo más tonto que haga pasar el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>. Aunque sea un truco cutre, aunque sea devolver un valor fijo. El objetivo de esta fase es una sola cosa: volver a verde.
+[clic] Verde. Ahora sí, implementas. Pero solo lo mínimo, lo más tonto que haga pasar el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>. Aunque sea una solución muy básica, aunque sea devolver un valor fijo. El objetivo de esta fase es una sola cosa: volver a verde.
 
-[clic] Azul, <span style="color:#ef4444">refactor</span><span style="color:#16a34a"> (rifáctor)</span>. Y aquí está la magia. Ya tienes el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> en verde, que es tu red de seguridad. Ahora puedes mejorar el diseño del código —limpiarlo, quitar duplicación, renombrar— con la tranquilidad de que si rompes algo, el <span style="color:#ef4444">test</span> te avisa al instante. Refactorizas sin miedo.
+[clic] Azul, <span style="color:#ef4444">refactor</span><span style="color:#16a34a"> (rifáctor)</span>. Y aquí está la magia. Ya tienes el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> en verde, que es tu red de seguridad. Ahora puedes mejorar el diseño del código —limpiarlo, quitar duplicación, renombrar— con la tranquilidad de que si rompes algo, el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> te avisa al instante. Refactorizas sin miedo.
 
-[clic] Y una reflexión que me encanta: mucha gente defiende que la última D de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> no debería ser "<span style="color:#ef4444">Development</span><span style="color:#16a34a"> (divélopment)</span>" sino "<span style="color:#ef4444">Design</span><span style="color:#16a34a"> (disáin)</span>", diseño. Porque al obligarte a escribir el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> primero, te obligas a pensar cómo se va a USAR tu código antes de escribirlo. Y eso, casi mágicamente, te empuja hacia diseños más limpios y desacoplados. <span style="color:#ef4444">TDD</span> no es una técnica de cobertura; es una herramienta de diseño. Vamos a comprobarlo con el <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>.
+[clic] Y una reflexión muy valiosa: mucha gente defiende que la última D de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> no debería ser "<span style="color:#ef4444">Development</span><span style="color:#16a34a"> (divélopment)</span>" sino "<span style="color:#ef4444">Design</span><span style="color:#16a34a"> (disáin)</span>", diseño. Porque al obligarte a escribir el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> primero, te obligas a pensar cómo se va a USAR tu código antes de escribirlo. Y eso, casi mágicamente, te empuja hacia diseños más limpios y desacoplados. <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> no es una técnica de cobertura; es una herramienta de diseño. Vamos a comprobarlo con el <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>.
 -->
 
 ---
@@ -1809,7 +1807,7 @@ Escribe un programa que muestre en pantalla los números del 1 al 100.
 <!--
 ⏱️ 56:45–57:45 (60s) · 5 clics (enunciado + 3 reglas + ejemplo)
 
-El <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> es la kata de iniciación a <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> por excelencia. El problema es simple a propósito, para que el foco esté en el método, no en el algoritmo.
+El <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> es la <span style="color:#ef4444">kata</span><span style="color:#16a34a"> (káta)</span> de iniciación a <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> por excelencia. El problema es simple a propósito, para que el foco esté en el método, no en el algoritmo.
 
 [clic] El enunciado: escribe un programa que muestre los números del 1 al 100. Pero con unas reglas.
 
@@ -1819,7 +1817,7 @@ El <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis 
 
 [clic] Y si es múltiplo de 3 y de 5 a la vez, escribes "<span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>".
 
-[clic] Abajo ven el resultado esperado: uno, dos, <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span> —porque el 3—, cuatro, <span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span> —el 5—, <span style="color:#ef4444">Fizz</span> —el 6—, y así. El 15, que es múltiplo de ambos, da <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>. Parece trivial, pero fíjense: tiene varios casos y uno de ellos, el del 15, tiene una trampa de orden que vamos a descubrir aplicando <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> al pie de la letra. No vamos a resolverlo de cabeza; vamos a dejar que los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> nos guíen.
+[clic] Abajo ven el resultado esperado: uno, dos, <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span> —porque el 3—, cuatro, <span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span> —el 5—, <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span> —el 6—, y así. El 15, que es múltiplo de ambos, da <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>. Parece trivial, pero fíjense: tiene varios casos y uno de ellos, el del 15, tiene una trampa de orden que vamos a descubrir aplicando <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> al pie de la letra. No vamos a resolverlo de cabeza; vamos a dejar que los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> nos guíen.
 -->
 
 ---
@@ -1844,11 +1842,11 @@ lo que buscamos en la fase Red.
 <!--
 ⏱️ 57:45–58:45 (60s) · 1 clic (explicación del fallo). Fase ROJO.
 
-Paso uno: Rojo. Y aquí aplicamos la primera ley a rajatabla: ni una línea de producción sin un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> que falle.
+Paso uno: Rojo. Y aquí aplicamos la primera ley al pie de la letra: ni una línea de producción sin un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> que falle.
 
-Miren el <span style="color:#ef4444">test</span>. Empezamos por el caso MÁS SIMPLE de todos: un número que no es múltiplo de nada, el 1. Esperamos que <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> del 1 devuelva el <span style="color:#ef4444">string</span><span style="color:#16a34a"> (strin)</span> "1". Nada de <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span> ni <span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span> todavía; el caso más tonto posible.
+Miren el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>. Empezamos por el caso MÁS SIMPLE de todos: un número que no es múltiplo de nada, el 1. Esperamos que <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> del 1 devuelva el <span style="color:#ef4444">string</span><span style="color:#16a34a"> (strin)</span> "1". Nada de <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span> ni <span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span> todavía; el caso más tonto posible.
 
-[clic] Y lo importante: la función <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> ni siquiera existe aún. Así que al ejecutar este <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>, falla. Y eso es exactamente lo que queremos en la fase Rojo. Puede resultar raro al principio —"estoy escribiendo un <span style="color:#ef4444">test</span> de algo que no he programado"—, pero esa es la esencia de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span>. El <span style="color:#ef4444">test</span> define qué quiero ANTES de pensar en cómo lo hago. Ya estamos en rojo; toca pasar a verde.
+[clic] Y lo importante: la función <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> ni siquiera existe aún. Así que al ejecutar este <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>, falla. Y eso es exactamente lo que queremos en la fase Rojo. Puede resultar raro al principio —"estoy escribiendo un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> de algo que no he programado"—, pero esa es la esencia de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span>. El <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> define qué se quiere ANTES de pensar en cómo se hace. Ya estamos en rojo; toca pasar a verde.
 -->
 
 ---
@@ -1876,9 +1874,9 @@ Paso dos: Verde. Tenemos que hacer pasar ese <span style="color:#ef4444">test</s
 
 Pues esto: devolver el número convertido a <span style="color:#ef4444">string</span><span style="color:#16a34a"> (strin)</span>. Y ya. Nada más.
 
-Sé lo que están pensando: "pero eso está mal, no cubre <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span> ni <span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span>". Correcto. Y es justo lo que <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> nos pide en este punto.
+Seguro surge la duda: "pero eso está mal, no cubre <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span> ni <span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span>". Correcto. Y es justo lo que <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> nos pide en este punto.
 
-[clic] A esto <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span> lo llama "implementación falsa". Escribimos a propósito la solución más tonta que pasa el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> de hoy, sin adelantarnos a los casos que aún no hemos testeado. ¿Por qué hacer algo tan obviamente incompleto? Por disciplina de pasos pequeños. Cada paso diminuto nos mantiene en verde, en terreno seguro. Nos resistimos a la tentación de escribir todo el algoritmo de golpe, porque ahí es donde entran los <span style="color:#ef4444">bugs</span><span style="color:#16a34a"> (bags)</span>. Un caso, un <span style="color:#ef4444">test</span>, un pasito. Ahora sumamos casos.
+[clic] A esto <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span> lo llama "implementación falsa". Escribimos a propósito la solución más tonta que pasa el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> de hoy, sin adelantarnos a los casos que aún no hemos testeado. ¿Por qué hacer algo tan obviamente incompleto? Por disciplina de pasos pequeños. Cada paso diminuto nos mantiene en verde, en terreno seguro. Nos resistimos a la tentación de escribir todo el algoritmo de golpe, porque ahí es donde entran los <span style="color:#ef4444">bugs</span><span style="color:#16a34a"> (bags)</span>. Un caso, un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>, un pasito. Ahora sumamos casos.
 -->
 
 ---
@@ -1917,9 +1915,9 @@ simple sin cubrir, hacerlo fallar, implementar lo mínimo, repetir.
 
 Paso tres: triangulación. Ya tenemos el caso base; ahora vamos sumando casos uno a uno, cada uno forzando un poco más la implementación.
 
-[clic] Añadimos el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> de <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span>: <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> del 3 debe devolver "<span style="color:#ef4444">Fizz</span>". Con nuestra implementación falsa de antes, que solo devolvía el número, este <span style="color:#ef4444">test</span> FALLA. Volvemos a rojo. Perfecto, es lo esperado.
+[clic] Añadimos el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> de <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span>: <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> del 3 debe devolver "<span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span>". Con nuestra implementación falsa de antes, que solo devolvía el número, este <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> FALLA. Volvemos a rojo. Perfecto, es lo esperado.
 
-[clic] Añadimos también el de <span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span>: <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> del 5 debe devolver "<span style="color:#ef4444">Buzz</span>". Sigue fallando, claro.
+[clic] Añadimos también el de <span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span>: <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> del 5 debe devolver "<span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span>". Sigue fallando, claro.
 
 [clic] Y ahora, volvemos a verde con el mínimo necesario. Añadimos dos condiciones: si es múltiplo de 3, "<span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span>"; si es múltiplo de 5, "<span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span>"; si no, el número. Ejecutamos y todo en verde otra vez.
 
@@ -1957,13 +1955,13 @@ function fizzBuzz(n) {
 
 Paso cuatro, el caso con trampa: el múltiplo de 3 y 5 a la vez.
 
-Añadimos el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>: <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> del 15 debe devolver "<span style="color:#ef4444">FizzBuzz</span>". Y aquí viene lo interesante.
+Añadimos el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>: <span style="color:#ef4444">fizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> del 15 debe devolver "<span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>". Y aquí viene lo interesante.
 
-[clic] El <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> falla, pero fíjense POR QUÉ falla, que es lo valioso. Nuestra función devuelve "<span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span>", no "<span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>". ¿Motivo? El 15 es múltiplo de 3, así que entra en el primer <span style="color:#ef4444">if</span><span style="color:#16a34a"> (if)</span>, devuelve "<span style="color:#ef4444">Fizz</span>" y se va, sin llegar nunca a comprobar el caso combinado. El orden de las comprobaciones nos ha traicionado. Y esto —y aquí está la lección— no lo habíamos previsto; lo ha SACADO el <span style="color:#ef4444">test</span>. Si hubiéramos programado de cabeza, probablemente este <span style="color:#ef4444">bug</span><span style="color:#16a34a"> (bag)</span> se nos cuela hasta producción.
+[clic] El <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> falla, pero fíjense POR QUÉ falla, que es lo valioso. Nuestra función devuelve "<span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span>", no "<span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>". ¿Motivo? El 15 es múltiplo de 3, así que entra en el primer <span style="color:#ef4444">if</span><span style="color:#16a34a"> (if)</span>, devuelve "<span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span>" y se va, sin llegar nunca a comprobar el caso combinado. El orden de las comprobaciones nos ha traicionado. Y esto —y aquí está la lección— no lo habíamos previsto; lo ha SACADO el <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span>. Si hubiéramos programado de cabeza, probablemente este <span style="color:#ef4444">bug</span><span style="color:#16a34a"> (bag)</span> se nos cuela hasta producción.
 
 [clic] La corrección: poner la condición más específica PRIMERO. Comprobamos múltiplo de 3 Y 5 al principio; si se cumple, "<span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>" y listo. Solo si no, pasamos a los casos sueltos. Miren la línea resaltada: ese orden es el que lo arregla. Ejecutamos y todo verde.
 
-Y esta es la gran enseñanza del <span style="color:#ef4444">FizzBuzz</span>: <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> no solo nos dio una solución correcta, nos OBLIGÓ a descubrir un caso límite que a ojo se escapa facilísimo. Los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> piensan por ti en los bordes. Ya con todo en verde, toca la última fase: <span style="color:#ef4444">refactor</span><span style="color:#16a34a"> (rifáctor)</span>.
+Y esta es la gran enseñanza del <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>: <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> no solo nos dio una solución correcta, nos OBLIGÓ a descubrir un caso límite que a ojo se escapa facilísimo. Los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> piensan por ti en los bordes. Ya con todo en verde, toca la última fase: <span style="color:#ef4444">refactor</span><span style="color:#16a34a"> (rifáctor)</span>.
 -->
 
 ---
@@ -2004,11 +2002,11 @@ Paso cinco y último: <span style="color:#ef4444">Refactor</span><span style="co
 
 La reescribimos con un <span style="color:#ef4444">switch true</span><span style="color:#16a34a"> (suich tru)</span>, que actúa como un <span style="color:#ef4444">pattern matching</span><span style="color:#16a34a"> (pátern mátching)</span>. Fíjense que además aprovechamos para simplificar: en vez de "múltiplo de 3 y de 5", comprobamos múltiplo de 15, que es lo mismo pero más limpio. Queda una función declarativa, que se lee casi como el enunciado: si es 15, <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span>; si es 3, <span style="color:#ef4444">Fizz</span><span style="color:#16a34a"> (fis)</span>; si es 5, <span style="color:#ef4444">Buzz</span><span style="color:#16a34a"> (bas)</span>; si no, el número.
 
-[clic] Y aquí está el PORQUÉ <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> lo vale todo. ¿Por qué me atrevo a reescribir la función entera sin sudar? Porque los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> que fuimos acumulando son mi red de seguridad. Si este <span style="color:#ef4444">refactor</span><span style="color:#16a34a"> (rifáctor)</span> rompe cualquier caso, un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> se pone rojo al instante y me entero. Puedo experimentar, limpiar, cambiar el enfoque, con total confianza. Esa libertad para mejorar el código sin miedo es, para mí, el mayor regalo de <span style="color:#ef4444">TDD</span>. No es la cobertura; es la valentía que te da.
+[clic] Y aquí está el PORQUÉ <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span> lo vale todo. ¿Por qué se puede reescribir la función entera sin sudar? Porque los <span style="color:#ef4444">tests</span><span style="color:#16a34a"> (tests)</span> que fuimos acumulando son la red de seguridad. Si este <span style="color:#ef4444">refactor</span><span style="color:#16a34a"> (rifáctor)</span> rompe cualquier caso, un <span style="color:#ef4444">test</span><span style="color:#16a34a"> (test)</span> se pone rojo al instante y se sabe. Se puede experimentar, limpiar, cambiar el enfoque, con total confianza. Esa libertad para mejorar el código sin miedo es el mayor regalo de <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span>. No es la cobertura; es la valentía que te da.
 
-[clic] Y si quieren practicar —que es la única forma de interiorizar esto—, les dejo <span style="color:#ef4444">kata-log punto rocks</span><span style="color:#16a34a"> (kátalog punto roks)</span>, un catálogo de katas para entrenar <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span>. El <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> es la primera; hay muchas más.
+[clic] Y si quieren practicar —que es la única forma de interiorizar esto—, una buena opción es <span style="color:#ef4444">kata-log punto rocks</span><span style="color:#16a34a"> (kátalog punto roks)</span>, un catálogo de <span style="color:#ef4444">katas</span><span style="color:#16a34a"> (kátas)</span> para entrenar <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span>. El <span style="color:#ef4444">FizzBuzz</span><span style="color:#16a34a"> (fis bas)</span> es la primera; hay muchas más.
 
-Con esto cerramos <span style="color:#ef4444">TDD</span>. Última pausa para preguntas antes del cierre.
+Con esto cerramos <span style="color:#ef4444">TDD</span><span style="color:#16a34a"> (ti-di-di)</span>.
 -->
 
 ---
@@ -2073,24 +2071,18 @@ class: text-center
 
 </div>
 
-<div class="pt-12">
-
-## ¿Preguntas?
-
-</div>
-
 <!--
-⏱️ 66:30–80:00 (recursos ~1 min + preguntas abiertas)
+⏱️ 66:30–80:00 (recursos ~1 min)
 
 Y para terminar, si algo de hoy les ha picado la curiosidad, aquí tienen por dónde seguir.
 
-La fuente principal de esta charla: el libro "<span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>, <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span> y <span style="color:#ef4444">Testing</span><span style="color:#16a34a"> (téstin)</span> aplicado a <span style="color:#ef4444">JavaScript</span><span style="color:#16a34a"> (yávascript)</span>" de Miguel Ángel Gómez, de <span style="color:#ef4444">Software Crafters</span><span style="color:#16a34a"> (sóftuer créfters)</span>. Muy práctico y con todos los ejemplos en <span style="color:#ef4444">JavaScript</span> y <span style="color:#ef4444">TypeScript</span><span style="color:#16a34a"> (táipscript)</span>.
+La fuente principal de esta charla: el libro "<span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>, <span style="color:#ef4444">SOLID</span><span style="color:#16a34a"> (sólid)</span> y <span style="color:#ef4444">Testing</span><span style="color:#16a34a"> (téstin)</span> aplicado a <span style="color:#ef4444">JavaScript</span><span style="color:#16a34a"> (yávascript)</span>" de Miguel Ángel Gómez, de <span style="color:#ef4444">Software Crafters</span><span style="color:#16a34a"> (sóftuer créfters)</span>. Muy práctico y con todos los ejemplos en <span style="color:#ef4444">JavaScript</span><span style="color:#16a34a"> (yávascript)</span> y <span style="color:#ef4444">TypeScript</span><span style="color:#16a34a"> (táipscript)</span>.
 
-De ahí, a los clásicos: "<span style="color:#ef4444">Clean Code</span>" de <span style="color:#ef4444">Robert C. Martin</span><span style="color:#16a34a"> (róbert si mártin)</span>, "<span style="color:#ef4444">Refactoring</span><span style="color:#16a34a"> (rifáctoring)</span>" de <span style="color:#ef4444">Martin Fowler</span><span style="color:#16a34a"> (mártin fáuler)</span> —imprescindible para aprender a pagar deuda con seguridad— y "<span style="color:#ef4444">Test Driven Development: By Example</span><span style="color:#16a34a"> (test dríven divélopment bái egsámpol)</span>" de <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span>, donde el propio <span style="color:#ef4444">Beck</span><span style="color:#16a34a"> (bek)</span> te lleva de la mano por el ciclo que acabamos de practicar. Y <span style="color:#ef4444">kata-log.rocks</span><span style="color:#16a34a"> (kátalog roks)</span> para no parar de entrenar.
+De ahí, a los clásicos: "<span style="color:#ef4444">Clean Code</span><span style="color:#16a34a"> (clin coud)</span>" de <span style="color:#ef4444">Robert C. Martin</span><span style="color:#16a34a"> (róbert si mártin)</span>, "<span style="color:#ef4444">Refactoring</span><span style="color:#16a34a"> (rifáctoring)</span>" de <span style="color:#ef4444">Martin Fowler</span><span style="color:#16a34a"> (mártin fáuler)</span> —imprescindible para aprender a pagar deuda con seguridad— y "<span style="color:#ef4444">Test Driven Development: By Example</span><span style="color:#16a34a"> (test dríven divélopment bái egsámpol)</span>" de <span style="color:#ef4444">Kent Beck</span><span style="color:#16a34a"> (kent bek)</span>, donde el propio <span style="color:#ef4444">Beck</span><span style="color:#16a34a"> (bek)</span> te lleva de la mano por el ciclo que acabamos de practicar. Y <span style="color:#ef4444">kata-log.rocks</span><span style="color:#16a34a"> (kátalog roks)</span> para no parar de entrenar.
 
-Les dejo una última idea para el camino: nada de esto se aprende leyendo, se aprende practicando. Elijan una sola cosa de hoy —la que quieran— y aplíquenla en su próximo <span style="color:#ef4444">pull request</span><span style="color:#16a34a"> (pul riquést)</span>. Con una basta para empezar.
+Una última idea para el camino: nada de esto se aprende leyendo, se aprende practicando. Elijan una sola cosa de hoy —la que quieran— y aplíquenla en su próximo <span style="color:#ef4444">pull request</span><span style="color:#16a34a"> (pul riquést)</span>. Con una basta para empezar.
 
-Muchas gracias por el tiempo y la atención. Y ahora sí, abro el turno de preguntas: pregunten lo que quieran, de cualquier bloque.
+Muchas gracias por el tiempo y la atención.
 -->
 
 
