@@ -1,0 +1,9 @@
+/*
+ * Workaround bug Slidev 0.50.0 (https://github.com/slidevjs/slidev/issues/2534):
+ * el diálogo "Ir a slide" (tecla g) se oculta desplazándolo -80px, pero su lista
+ * crece con el número de slides y queda visible permanentemente en la esquina
+ * superior derecha. Lo ocultamos por completo mientras está cerrado.
+ */
+#slidev-goto-dialog.-top-20 {
+  display: none;
+}
